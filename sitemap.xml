@@ -516,4 +516,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+  <loc>https://calquto.com/tools/rental-cash-flow-calculator.html</loc>
+  <lastmod>2026-07-03</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://calquto.com/tools/car-true-cost-calculator.html</loc>
+  <lastmod>2026-07-03</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://calquto.com/tools/overtime-pay-calculator.html</loc>
+  <lastmod>2026-07-03</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://calquto.com/tools/fire-calculator.html</loc>
+  <lastmod>2026-07-03</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://calquto.com/tools/emergency-fund-calculator.html</loc>
+  <lastmod>2026-07-03</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
 </urlset>
