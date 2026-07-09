@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="The 28/36 rule, true monthly housing costs, down payment planning, and how to stress-test a home purchase before committing.">
+<link rel="canonical" href="https://calquto.com/blog/home-affordability-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much House Can You Afford? The Real Numbers — Calquto">
+<meta property="og:description" content="The 28/36 rule, true monthly housing costs, down payment planning, and how to stress-test a home purchase before committing.">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<title>How Much House Can You Afford? The Real Numbers — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
+.blog-article strong{color:var(--gray-900);font-weight:600}
+.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
+.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
+.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
+.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--blue-500)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body>
+<nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Home Affordability Calculator</div>
+  <h1>How Much House Can You Afford? The Real Numbers</h1>
+  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 7 min read</span><span>🏠 Real Estate</span></div>
+  <a class="hero-cta" href="../tools/home-affordability.html">🧮 Open Home Affordability Calculator</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+  <p>Get pre-approved for $550,000 and it's tempting to treat that as your budget. It isn't. That number reflects what a bank thinks you can technically repay without defaulting — not what leaves you enough breathing room for a life outside your mortgage payment. Those are two very different questions, and only one of them matters to you.</p>
+  <div class="cta-box"><div class="cta-title">🧮 Home Affordability Calculator</div><p>Free, instant results — no signup required.</p><a href="../tools/home-affordability.html">Open Home Affordability Calculator →</a></div>
+      <h2 id="rules">The 28/36 Lending Guidelines</h2>
+    <p>Lenders use two key ratios: <strong>Front-end ratio</strong>: total monthly housing payment (PITI — principal, interest, taxes, insurance) should not exceed 28% of gross monthly income. <strong>Back-end ratio</strong>: total monthly debt payments (housing + car loans + student loans + credit cards) should not exceed 36-43% of gross income.</p><p>On a $100,000 gross income ($8,333/month): lenders allow up to <strong>$2,333/month in housing</strong> and $3,000-$3,583 in total debt. These are maximums — not targets.</p>
+    <div class="illus-wrap"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>The 28% affordability gauge</title>
+<rect x="0" y="0" width="600" height="220" fill="#eff6ff" rx="16"/>
+<text x="300" y="30" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#0a1628" text-anchor="middle">The 28% affordability gauge</text>
+<path d="M 150 170 A 150 150 0 0 1 450 170" fill="none" stroke="#e2e8f0" stroke-width="26"/>
+<path d="M 150 170 A 150 150 0 0 1 262 46" fill="none" stroke="#16a34a" stroke-width="26"/>
+<path d="M 262 46 A 150 150 0 0 1 338 46" fill="none" stroke="#f59e0b" stroke-width="26"/>
+<path d="M 338 46 A 150 150 0 0 1 450 170" fill="none" stroke="#dc2626" stroke-width="26"/>
+<line x1="300" y1="170" x2="245" y2="70" stroke="#0a1628" stroke-width="4" stroke-linecap="round"/>
+<circle cx="300" cy="170" r="9" fill="#0a1628"/>
+<text x="300" y="200" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#0a1628" text-anchor="middle">28%</text>
+<text x="150" y="192" font-family="Inter, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Comfortable</text>
+<text x="450" y="192" font-family="Inter, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Stretched</text>
+</svg><div class="illus-caption">The needle sits right at the lender's recommended ceiling — most families are happier staying left of it.</div></div>
+    <h2 id="true">Your True Monthly Housing Cost</h2>
+    <p>The mortgage payment (P&I) is just the starting point. Add: <strong>Property taxes</strong> (1-2% of home value annually ÷ 12), <strong>Homeowner's insurance</strong> (~$100-200/month), <strong>PMI</strong> if down payment under 20% (~$100-300/month), <strong>HOA fees</strong> if applicable ($100-600/month), and budget for <strong>maintenance</strong> (1-2% of home value/year = $167-667/month on a $400K home). As of mid-2026, 30-year fixed rates are averaging in the low-to-mid 6% range — noticeably better than the 7%+ territory of a couple of years ago, which meaningfully changes the math below.</p><table class='comparison-table'><thead><tr><th>Cost Component</th><th>$350K Home Example</th></tr></thead><tbody><tr><td>P&I Payment (6.5%, 30yr)</td><td>$1,991</td></tr><tr><td>Property Tax (1.2%)</td><td>$350</td></tr><tr><td>Insurance</td><td>$140</td></tr><tr><td>PMI (if 10% down)</td><td>$175</td></tr><tr><td>Maintenance Reserve</td><td>$292</td></tr><tr><td class='val-bad'><strong>True Monthly Cost</strong></td><td class='val-bad'><strong>$2,948</strong></td></tr></tbody></table>
+    <h2 id="down">Down Payment Planning</h2>
+    <div class='highlight-box'><p>💡 Rate check: Freddie Mac's weekly survey had the average 30-year fixed rate at 6.43% in early July 2026, down from the 6.6%+ range seen for much of the prior two years. Even half a percentage point of movement changes a $350,000 loan's payment by well over $100/month, so it's worth re-running your numbers before assuming an older estimate still holds.</p></div>
+    <p>A larger down payment has three benefits: lower monthly payment, less total interest, and elimination of PMI at 20%. But 20% on a $400,000 home is $80,000 — a significant savings milestone. Consider: first-time buyer programs often allow 3-5% down with acceptable terms. FHA loans allow 3.5% down with 580+ credit score. VA loans for veterans: 0% down with no PMI ever.</p><div class='highlight-box'><p>💡 Don't drain your emergency fund for a larger down payment. Keep 3-6 months of expenses liquid after closing — home repairs can be expensive and unpredictable.</p></div>
+    <h2 id="stress">Stress-Testing Your Home Budget</h2>
+    <p>Before buying, run these scenarios: (1) Can you make payments if your income drops 20%? (2) Can you afford a $10,000 emergency repair in year 1? (3) What happens if interest rates rise when an ARM resets? (4) Can you afford the payment after adding property tax increases? If any scenario creates financial strain, the price point may be too high.</p>
+    <h2 id="tips">6 Tips for Buying Smarter</h2>
+    <ol><li>Get pre-approved, not just pre-qualified — a stronger negotiating position</li><li>Buy below your maximum — financial stress from housing overextension is a leading cause of divorce and financial crisis</li><li>Get a home inspection — always, no exceptions</li><li>Budget 1-3% of purchase price for immediate move-in improvements</li><li>Check flood zone and insurance costs before falling in love with a property</li><li>Calculate 5-year total cost (P&I + taxes + insurance + maintenance - equity built) vs renting to make an informed comparison</li></ol>
+  <h2 id="checklist">Quick Checklist</h2>
+  <ul class="checklist">      <li>Calculate true monthly cost including taxes, insurance, PMI, and maintenance</li>
+      <li>Stay well below the 28% front-end ratio for breathing room</li>
+      <li>Keep 3-6 months of expenses in emergency fund after down payment</li>
+      <li>Get pre-approved from 3 lenders to compare rates</li>
+      <li>Always get a home inspection — never waive it</li>
+      <li>Run a 5-year total cost analysis vs renting before deciding</li></ul>
+  <div class="cta-box"><div class="cta-title">Ready to Calculate?</div><p>Free, browser-based tool — results in seconds.</p><a href="../tools/home-affordability.html">Open Home Affordability Calculator →</a></div>
+  <p class="disclaimer">For informational purposes only. Not financial, tax, or legal advice. Consult a qualified professional before making major decisions.</p>
+</article>
+<aside class="sidebar">
+  <div class="sidebar-card"><h4>In This Article</h4>      <a class="toc-link" href="#rules">The 28/36 Affordability Rule</a>
+      <a class="toc-link" href="#true">True Monthly Housing Cost</a>
+      <a class="toc-link" href="#down">Down Payment Impact</a>
+      <a class="toc-link" href="#stress">Stress-Testing Your Budget</a>
+      <a class="toc-link" href="#tips">Buy Smarter</a>
+      <a class="toc-link" href="#checklist">Buyer Readiness Checklist</a></div>
+  <div class="sidebar-card"><h4>🧮 Try It Free</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">No signup. Works in your browser.</p><a class="sidebar-calc-btn" href="../tools/home-affordability.html">Open Calculator →</a></div>
+  <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/mortgage-calculator.html">Mortgage Calculator</a></li>
+      <li><a href="../tools/rent-vs-buy.html">Rent vs Buy</a></li>
+      <li><a href="../tools/closing-costs.html">Closing Costs</a></li>
+      <li><a href="../tools/property-tax-estimator.html">Property Tax</a></li></ul></div>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body></html>

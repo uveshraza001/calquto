@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="True solar ROI calculation — upfront costs, current incentives, payback period, and when solar makes financial sense in 2026.">
+<link rel="canonical" href="https://calquto.com/blog/solar-savings-guide.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Solar Panel Savings Calculator: Do Solar Panels Really Pay Off? — Calquto">
+<meta property="og:description" content="True solar ROI calculation — upfront costs, current incentives, payback period, and when solar makes financial sense in 2026."><meta property="og:image" content="https://calquto.com/og-image.png">
+<title>Solar Panel Savings Calculator: Do Solar Panels Really Pay Off? — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
+.blog-article strong{color:var(--gray-900);font-weight:600}
+.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
+.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
+.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
+.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--blue-500)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body><nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Solar Savings Calculator</div>
+  <h1>Solar Panel Savings Calculator: Do Solar Panels Really Pay Off?</h1>
+  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 6 min read</span><span>🧮 Everyday</span></div>
+  <a class="hero-cta" href="../tools/solar-savings-calculator.html">🧮 Open Solar Savings Calculator</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+  <p>The solar sales pitch hasn't changed even though the underlying math just did. If you're basing your decision on a friend's numbers from two years ago — or on what a salesperson quoted before mentioning the fine print — you're working with the wrong figures. The federal incentive that used to anchor solar's return on investment is gone for most homeowners, and the payback period looks meaningfully different as a result.</p>
+  <div class="cta-box"><div class="cta-title">🧮 Solar Savings Calculator</div><p>Free, instant — no signup needed.</p><a href="../tools/solar-savings-calculator.html">Open Solar Savings Calculator →</a></div>
+      <h2 id="economics">Solar Economics 101</h2>
+    <p>Solar panels generate electricity from sunlight, reducing or eliminating your grid electricity bill. The economic case depends on: your current electricity rate (higher = better solar economics), how much sun your roof gets (your location and roof orientation), net metering (whether your utility buys back excess generation), system size matched to your consumption, and available incentives. In ideal conditions, solar is a genuine financial investment. In poor conditions, it's primarily an environmental statement.</p>
+    <div class="illus-wrap"><svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>A typical monthly bill, before and after solar</title>
+<rect x="0" y="0" width="600" height="220" fill="#eff6ff" rx="16"/>
+<text x="300" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0a1628" text-anchor="middle">A typical monthly bill, before and after solar</text>
+<text x="150" y="55" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">Before solar</text>
+<rect x="90" y="65" width="120" height="110" rx="6" fill="#0a1628"/>
+<text x="150" y="127" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">$180</text>
+<text x="450" y="55" font-family="Inter, sans-serif" font-size="12" fill="#334155" text-anchor="middle">After solar</text>
+<rect x="390" y="158" width="120" height="17" rx="6" fill="#2563eb"/>
+<text x="450" y="171" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">$27</text>
+<text x="450" y="195" font-family="Inter, sans-serif" font-size="10.5" fill="#64748b" text-anchor="middle">85% covered by panels</text>
+<path d="M 230 120 L 370 120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="300" y="110" font-family="Inter, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">solar production</text>
+</svg><div class="illus-caption">Most of a typical bill can be offset by solar production — the exact split depends on your usage and roof.</div></div>
+    <h2 id="costs">Upfront Solar System Costs</h2>
+    <p>A typical residential solar system (6-8 kW) costs <strong>$18,000-$28,000 before incentives</strong> in 2026. Cost per watt: $2.50-$3.50. <strong>Important 2026 update:</strong> the 30% federal Residential Clean Energy Credit (Section 25D) expired December 31, 2025 under the One Big Beautiful Bill Act — homeowners who buy a system with cash or a loan in 2026 receive <strong>no federal tax credit</strong>. Solar leases and power purchase agreements (PPAs) can still pass along savings from a separate commercial credit (Section 48E) claimed by the leasing company, through 2027. Many states still offer their own rebates or tax credits (commonly $500-$5,000, though a handful of states offer more), and some utilities offer separate rebates. Without the federal credit, expect to pay close to the full pre-incentive price unless your state has a strong program.</p><table class='comparison-table'><thead><tr><th>System Size</th><th>Pre-Incentive Cost (2026)</th><th>Annual kWh Generated</th></tr></thead><tbody><tr><td>5 kW</td><td>$15,000</td><td>~7,000 kWh</td></tr><tr><td>8 kW</td><td>$24,000</td><td>~11,000 kWh</td></tr><tr><td>12 kW</td><td>$36,000</td><td>~16,500 kWh</td></tr></tbody></table><p style='font-size:13px;color:#64748b'>Costs shown are pre-incentive; no federal credit applies to cash/loan purchases in 2026. Check your state energy office for available rebates.</p>
+    <h2 id="savings">Calculating Your Annual Solar Savings</h2>
+    <p>Annual savings = kWh generated × electricity rate. An 8 kW system generating 11,000 kWh/year at $0.15/kWh: <strong>$1,650/year</strong> in savings. At $0.20/kWh: $2,200/year. At $0.25/kWh (California, Hawaii, New England): <strong>$2,750/year</strong>. The higher your electricity rate, the better solar's economics. Net metering credits (getting paid for excess generation) can further increase effective savings in states with favorable policies.</p>
+    <h2 id="payback">Payback Period and 25-Year ROI</h2>
+    <p>Payback period = Net system cost ÷ Annual savings. An 8 kW, $24,000 system (no federal credit in 2026) at $2,200/year savings: <strong>10.9 year payback</strong>. State or utility rebates shorten this — for example, a $5,000 state rebate brings the payback to about 8.6 years. Quality solar panels have 25-30 year lifespans. After the payback period, electricity is effectively free for the remaining 14-16 years. 25-year total savings at $2,200/year: approximately <strong>$55,000 in electricity savings</strong> on a $24,000 investment — a solid long-term return, though slower than it was with the federal credit in place, and not a liquid one.</p><div class="illus-wrap"><svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>Solar payback period before and after the federal credit expired</title>
+<rect x="0" y="0" width="600" height="240" fill="#eff6ff" rx="16"/>
+<text x="300" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Payback Period: 8kW System, $2,200/yr Savings</text>
+<line x1="150" y1="190" x2="450" y2="190" stroke="#93c5fd" stroke-width="1.5"/>
+
+<rect x="60" y="80" width="60" height="110" rx="4" fill="#93c5fd"/>
+<text x="90" y="73" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">7.6 yrs</text>
+<text x="90" y="207" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">2025</text>
+<text x="90" y="220" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">(with 30% ITC)</text>
+
+<rect x="270" y="46" width="60" height="144" rx="4" fill="#2563eb"/>
+<text x="300" y="39" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">10.9 yrs</text>
+<text x="300" y="207" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">2026</text>
+<text x="300" y="220" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">(no federal credit)</text>
+
+<rect x="480" y="75" width="60" height="115" rx="4" fill="#60a5fa"/>
+<text x="510" y="68" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">8.6 yrs</text>
+<text x="510" y="207" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">2026</text>
+<text x="510" y="220" font-family="Inter, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">(+ $5k state rebate)</text>
+</svg><div class="illus-caption">Losing the federal credit adds roughly 3 years to payback — a strong state rebate helps close the gap.</div></div><div class='highlight-box'><p>💡 Solar ROI is not liquid — you can't sell your solar panels if you need cash. The return is real but only realized over 25+ years. If you might move within 5-7 years, the financial case weakens significantly (though solar often increases home value).</p></div>
+    <h2 id="incentives">Federal and State Solar Incentives</h2>
+    <p><strong>Federal Residential Clean Energy Credit (Section 25D)</strong>: expired December 31, 2025 — homeowners who purchase or finance solar with cash or a loan in 2026 no longer receive a federal tax credit. <strong>Solar leases and PPAs</strong>: the leasing company can still claim a separate commercial credit (Section 48E) and pass some savings to you through lower payments, through 2027. <strong>State incentives</strong>: vary widely and now matter more than ever — states such as South Carolina, New York, Arizona, and Massachusetts still offer meaningful credits or rebates. <strong>SREC markets</strong>: some states pay for Solar Renewable Energy Certificates generated by your system.</p>
+  <h2 id="checklist">Quick Checklist</h2><ul class="checklist">      <li>Get 3+ quotes from certified solar installers (NABCEP-certified preferred)</li>
+      <li>Verify net metering policy with your utility before committing — policies vary and affect ROI dramatically</li>
+      <li>Know the federal 30% ITC no longer applies to cash/loan purchases in 2026 — compare it against leases/PPAs, which still pass through a federal credit</li>
+      <li>Research state incentives on your state energy office website</li>
+      <li>Check if installer offers production guarantees — reputable companies guarantee minimum output</li>
+      <li>Consider your home's roof condition — solar panels last 25+ years; replacing a roof under panels is expensive</li></ul>
+  <div class="cta-box"><div class="cta-title">Ready to Use It?</div><p>Free browser-based tool — works instantly.</p><a href="../tools/solar-savings-calculator.html">Open Solar Savings Calculator →</a></div>
+  <p class="disclaimer">For informational purposes only. Not financial, tax, or legal advice. Consult a qualified professional before making major decisions.</p>
+</article>
+<aside class="sidebar">
+  <div class="sidebar-card"><h4>In This Article</h4>      <a class="toc-link" href="#economics">Solar Economics 101</a>
+      <a class="toc-link" href="#costs">Upfront System Costs</a>
+      <a class="toc-link" href="#savings">Calculating Annual Savings</a>
+      <a class="toc-link" href="#payback">Payback Period and ROI</a>
+      <a class="toc-link" href="#incentives">Federal and State Incentives</a>
+      <a class="toc-link" href="#checklist">Solar Decision Checklist</a></div>
+  <div class="sidebar-card"><h4>🧮 Try It Free</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">No signup. Works instantly.</p><a class="sidebar-calc-btn" href="../tools/solar-savings-calculator.html">Open Tool →</a></div>
+  <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/renovation-roi.html">Renovation ROI</a></li>
+      <li><a href="../tools/home-affordability.html">Home Affordability</a></li>
+      <li><a href="../tools/compound-interest.html">Compound Interest</a></li>
+      <li><a href="../tools/savings-goal-calculator.html">Savings Goal</a></li></ul></div>
+</aside></div><footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer></body></html>

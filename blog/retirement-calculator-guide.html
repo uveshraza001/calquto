@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="The 4% rule, calculating your retirement number, Social Security timing, and closing the gap between where you are and where you need to be.">
+<link rel="canonical" href="https://calquto.com/blog/retirement-calculator-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Much Do You Need to Retire? The Real Numbers — Calquto">
+<meta property="og:description" content="The 4% rule, calculating your retirement number, Social Security timing, and closing the gap between where you are and where you need to be.">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<title>How Much Do You Need to Retire? The Real Numbers — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
+.blog-article strong{color:var(--gray-900);font-weight:600}
+.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
+.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
+.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
+.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--blue-500)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body>
+<nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Retirement Calculator</div>
+  <h1>How Much Do You Need to Retire? The Real Numbers</h1>
+  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 8 min read</span><span>🎯 Retirement</span></div>
+  <a class="hero-cta" href="../tools/retirement-calculator.html">🧮 Open Retirement Calculator</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+  <p>"How much do I actually need to retire?" is the question every financial planning article promises to answer and almost none actually do — they hand you a generic rule of thumb and move on. The honest answer is that it depends far more on the life you want to live than on any formula. But the formula still matters, because it turns a vague worry into a concrete number you can actually work toward.</p>
+  <div class="cta-box"><div class="cta-title">🧮 Retirement Calculator</div><p>Free, instant results — no signup required.</p><a href="../tools/retirement-calculator.html">Open Retirement Calculator →</a></div>
+      <h2 id="number">Finding Your Retirement Number</h2>
+    <p>Start with your desired annual income in retirement. Subtract expected Social Security benefits (check your statement at ssa.gov). The remaining gap must come from your portfolio. Multiply that gap by 25 (the inverse of the 4% rule) to find your target portfolio size.</p><p>Example: Want $80,000/year. Expect $28,000 from Social Security. Portfolio must generate $52,000/year. Target: <strong>$52,000 × 25 = $1.3 million</strong>.</p>
+    <div class="illus-wrap"><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>Working backward from your number</title>
+<rect x="0" y="0" width="600" height="280" fill="#eef2ff" rx="16"/>
+<text x="300" y="34" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700" fill="#312e81" text-anchor="middle">Working backward from your number</text>
+<rect x="50" y="70" width="120" height="60" rx="10" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="110" y="95" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#312e81" text-anchor="middle">$80,000</text>
+<text x="110" y="113" font-family="Inter, sans-serif" font-size="10.5" fill="#4338ca" text-anchor="middle">desired income</text>
+<text x="192" y="105" font-family="Inter, sans-serif" font-size="18" fill="#4338ca" text-anchor="middle">−</text>
+<rect x="215" y="70" width="120" height="60" rx="10" fill="#fff" stroke="#c7d2fe" stroke-width="1.5"/>
+<text x="275" y="95" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#312e81" text-anchor="middle">$28,000</text>
+<text x="275" y="113" font-family="Inter, sans-serif" font-size="10.5" fill="#4338ca" text-anchor="middle">Social Security</text>
+<text x="357" y="105" font-family="Inter, sans-serif" font-size="18" fill="#4338ca" text-anchor="middle">=</text>
+<rect x="380" y="70" width="120" height="60" rx="10" fill="#e0e7ff" stroke="#818cf8" stroke-width="1.5"/>
+<text x="440" y="95" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#312e81" text-anchor="middle">$52,000</text>
+<text x="440" y="113" font-family="Inter, sans-serif" font-size="10.5" fill="#4338ca" text-anchor="middle">portfolio gap</text>
+<text x="300" y="165" font-family="Inter, sans-serif" font-size="15" fill="#4338ca" text-anchor="middle">× 25 (the 4% rule, inverted)</text>
+<rect x="175" y="195" width="250" height="60" rx="10" fill="#4338ca"/>
+<text x="300" y="222" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">$1.3 million</text>
+<text x="300" y="242" font-family="Inter, sans-serif" font-size="11" fill="#c7d2fe" text-anchor="middle">your target portfolio</text>
+</svg><div class="illus-caption">Your "number" is just a gap, multiplied.</div></div>
+    <h2 id="rule4">The 4% Rule Explained</h2>
+    <p>The 4% rule traces back to the Trinity Study from the 1990s: withdraw 4% of your portfolio in year one, then adjust that dollar amount for inflation every year after. Backtested against nearly a century of market data, it held up through most historical scenarios over a 30-year retirement. It's not gospel, though — plenty of planners now lean toward 3.5% for people retiring earlier or wanting extra cushion against a rough sequence of early market years.</p><div class='highlight-box'><p>💡 The 4% rule is a starting guideline, not a guarantee. Your actual withdrawal rate should account for your specific timeline, spending flexibility, and other income sources.</p></div>
+    <h2 id="social">Social Security Timing: The Biggest Lever</h2>
+    <p>Claiming age dramatically affects your monthly benefit. Compared to full retirement age (67 for most):<br><strong>Claim at 62</strong>: benefit reduced by up to 30%<br><strong>Claim at 67 (FRA)</strong>: full benefit<br><strong>Claim at 70</strong>: benefit increased by 24-32%</p><p>The break-even age for delaying is approximately 78-82. If you expect to live past that age, delaying almost always wins financially.</p>
+    <h2 id="phases">Your Retirement Income Sources</h2>
+    <p>A stable retirement typically combines multiple income streams: <strong>Social Security</strong> (guaranteed, inflation-adjusted), <strong>401(k)/IRA withdrawals</strong> (market-dependent, tax considerations), <strong>pension if available</strong>, <strong>part-time work</strong> (even $1,000/month dramatically reduces portfolio withdrawals), and potentially <strong>rental income</strong>. More sources = more stability.</p>
+    <h2 id="gap">If You're Behind: Closing the Gap</h2>
+    <p>Behind on retirement savings? A handful of levers actually move the number: <strong>delay retirement by 2-3 years</strong> (you save more, withdraw less, and your Social Security check grows in the meantime), <strong>trim planned expenses</strong> (each $10,000/year less spending in retirement means roughly $250,000 less you need saved), <strong>max out every tax-advantaged account you're eligible for</strong> — for someone 50 or older in 2026, that's up to $32,500 in a 401(k), $8,600 in an IRA, and $9,750 in a family HSA, north of $50,000 sheltered from tax in a single year — and consider part-time income for the first few years of retirement, which reduces portfolio withdrawals far more than people expect.</p>
+    <h2 id="tips">Accelerate Your Retirement Timeline</h2>
+    <ul><li>Maximize 401(k) match immediately — it's a guaranteed 50-100% return</li><li>Open and max a Roth IRA for tax-free retirement income</li><li>Invest HSA funds for triple-tax-advantaged medical reserve</li><li>Eliminate high-interest debt — paying off 20% debt beats most investments</li><li>Track your net worth quarterly — what gets measured gets managed</li></ul>
+  <h2 id="checklist">Quick Checklist</h2>
+  <ul class="checklist">      <li>Calculate your retirement number: (annual need - Social Security) × 25</li>
+      <li>Check your Social Security earnings record at ssa.gov annually</li>
+      <li>Maximize tax-advantaged accounts before taxable investing</li>
+      <li>Build in flexibility — spending can be adjusted in bad market years</li>
+      <li>Plan for healthcare costs (often $5,000-$15,000/year before Medicare)</li>
+      <li>Consider delaying Social Security to 70 if health permits</li></ul>
+  <div class="cta-box"><div class="cta-title">Ready to Calculate?</div><p>Use our free tool for instant, accurate results.</p><a href="../tools/retirement-calculator.html">Open Retirement Calculator →</a></div>
+  <p class="disclaimer">For informational purposes only. Not financial, tax, or legal advice. Consult a qualified professional before making major decisions.</p>
+</article>
+<aside class="sidebar">
+  <div class="sidebar-card"><h4>In This Article</h4>      <a class="toc-link" href="#number">Finding Your Retirement Number</a>
+      <a class="toc-link" href="#rule4">The 4% Rule Explained</a>
+      <a class="toc-link" href="#social">Social Security Timing Impact</a>
+      <a class="toc-link" href="#phases">Retirement Income Sources</a>
+      <a class="toc-link" href="#gap">Closing the Gap</a>
+      <a class="toc-link" href="#tips">Accelerate Your Timeline</a>
+      <a class="toc-link" href="#checklist">Retirement Checklist</a></div>
+  <div class="sidebar-card"><h4>🧮 Try It</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">Free, browser-based. No signup.</p><a class="sidebar-calc-btn" href="../tools/retirement-calculator.html">Open Calculator →</a></div>
+  <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/401k-calculator.html">401(k) Calculator</a></li>
+      <li><a href="../tools/roth-ira-vs-traditional.html">Roth vs Traditional IRA</a></li>
+      <li><a href="../tools/social-security-calculator.html">Social Security Calculator</a></li>
+      <li><a href="../tools/savings-goal-calculator.html">Savings Goal</a></li></ul></div>
+</aside>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+</body></html>

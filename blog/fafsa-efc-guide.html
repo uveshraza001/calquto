@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="How your Expected Family Contribution is calculated, what affects it most, and strategies to maximize college financial aid.">
+<link rel="canonical" href="https://calquto.com/blog/fafsa-efc-guide.html">
+<meta property="og:type" content="article"><meta property="og:title" content="FAFSA EFC (SAI) Explained: How Financial Aid Is Calculated — Calquto">
+<meta property="og:description" content="How your Expected Family Contribution is calculated, what affects it most, and strategies to maximize college financial aid."><meta property="og:image" content="https://calquto.com/og-image.png">
+<title>FAFSA EFC (SAI) Explained: How Financial Aid Is Calculated — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
+.blog-article strong{color:var(--gray-900);font-weight:600}
+.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
+.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
+.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
+.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--blue-500)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body><nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; FAFSA EFC Calculator</div>
+  <h1>FAFSA EFC (SAI) Explained: How Financial Aid Is Calculated</h1>
+  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 7 min read</span><span>🎓 Education</span></div>
+  <a class="hero-cta" href="../tools/fafsa-efc.html">🧮 Open FAFSA EFC Calculator</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+  <p>Two families with identical incomes can end up with wildly different financial aid offers, and the difference usually traces back to a handful of decisions made years before the FAFSA was ever filed — whose name is on which account, when income was recognized, how savings were structured. None of it is shady. It's just knowing the formula well enough to not accidentally work against yourself.</p>
+  <div class="cta-box"><div class="cta-title">🧮 FAFSA EFC Calculator</div><p>Free, instant — no signup needed.</p><a href="../tools/fafsa-efc.html">Open FAFSA EFC Calculator →</a></div>
+      <h2 id="what">What Is EFC / SAI?</h2>
+    <p>The Student Aid Index (SAI), formerly called Expected Family Contribution (EFC), is a number calculated from your FAFSA that colleges use to determine financial need. Need = Cost of Attendance − SAI. A school costing $60,000/year with your SAI of $12,000 shows $48,000 in need. Whether that need is met with grants, loans, or work-study depends on each school's aid policy and budget.</p>
+    <div class="illus-wrap"><svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>Not all $10,000 are treated equally by the SAI formula</title>
+<rect x="0" y="0" width="600" height="260" fill="#eff6ff" rx="16"/>
+<text x="300" y="28" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" fill="#0a1628" text-anchor="middle">$10,000, four different places — four different SAI impacts</text>
+<line x1="50" y1="220" x2="560" y2="220" stroke="#94a3b8" stroke-width="1.5"/>
+<rect x="80" y="205" width="80" height="15" rx="3" fill="#93c5fd"/>
+<text x="120" y="240" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Parent 529</text>
+<text x="120" y="197" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">+$564 SAI</text>
+<rect x="210" y="120" width="80" height="100" rx="3" fill="#2563eb"/>
+<text x="250" y="240" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Student account</text>
+<text x="250" y="112" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">+$2,000 SAI</text>
+<rect x="340" y="70" width="80" height="150" rx="3" fill="#1e40af"/>
+<text x="380" y="240" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Parent income</text>
+<text x="380" y="62" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">+$2,200-4,700</text>
+<rect x="470" y="215" width="80" height="5" rx="3" fill="#16a34a"/>
+<text x="510" y="240" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">401(k)/IRA</text>
+<text x="510" y="207" font-family="Inter, sans-serif" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">+$0 SAI</text>
+</svg><div class="illus-caption">Where the money sits matters as much as how much there is.</div></div>
+    <h2 id="formula">How SAI Is Calculated</h2>
+    <p>The formula considers: <strong>Parent income</strong> (largest factor — assessed at 22-47% depending on income level), <strong>parent assets</strong> (assessed at up to 5.64%), <strong>student income</strong> (assessed at 50% above $7,040 allowance), and <strong>student assets</strong> (assessed at 20%). The new FAFSA Simplification Act (effective 2024-25) eliminated the sibling enrollment discount and changed asset treatment rules significantly.</p>
+    <h2 id="income">Income vs Assets: Very Different Treatment</h2>
+    <p><strong>Parent income</strong>: the primary driver. $10,000 more in parent income can increase SAI by $2,200-$4,700. <strong>Parent assets</strong>: $100,000 in savings increases SAI by only ~$5,640 — much less than income. <strong>Student assets</strong>: assessed at 20% — far more punishing than parent assets. $10,000 in a student's name increases SAI by $2,000 vs $564 in parent's name.</p><div class='highlight-box'><p>💡 Keep college savings in a parent-owned 529 account, not a student account — parent assets are assessed at only 5.64% vs 20% for student assets.</p></div>
+    <h2 id="strategies">Legal Strategies to Reduce Your SAI</h2>
+    <ul><li><strong>Pay down consumer debt</strong> before FAFSA filing — debt isn't subtracted from assets, so using cash to pay off debt reduces countable assets</li><li><strong>Maximize retirement contributions</strong> — 401k and IRA balances are not counted as FAFSA assets</li><li><strong>529 plans in parent's name</strong> — only assessed at 5.64% vs 20% if in student's name</li><li><strong>File FAFSA as early as possible</strong> — October 1 of senior year; many grants are first-come, first-served</li><li><strong>Reduce taxable income in junior year</strong> — FAFSA uses 'prior prior year' income (junior year of HS for freshman aid)</li></ul>
+    <div class='highlight-box'><p>💡 A change worth knowing about if grandparents are helping pay for college: since the FAFSA Simplification Act took effect, distributions from a grandparent-owned 529 plan are no longer reported anywhere on the FAFSA — not as an asset, and not as student income. Under the old rules, a $20,000 distribution from a grandparent's 529 could cut a student's aid by as much as $10,000. That penalty is gone. It's now a genuinely clean way for grandparents to help fund college without touching the student's aid eligibility — though some private colleges using the CSS Profile still ask about it separately.</p></div>
+    <h2 id="timeline">FAFSA Filing Timeline</h2>
+    <p>FAFSA opens October 1 every year for the following academic year. File as early as possible — many state grants and some institutional grants are first-come, first-served until funds run out. Complete it even if you think your income is too high — you may qualify for unsubsidized federal loans regardless of income, and many schools require FAFSA for merit aid consideration.</p>
+  <h2 id="checklist">Quick Checklist</h2><ul class="checklist">      <li>File FAFSA on October 1 — the first day it opens — for maximum aid consideration</li>
+      <li>Keep college savings in parent-owned 529, not student accounts</li>
+      <li>Maximize retirement contributions in the years before and during college</li>
+      <li>Understand the difference between demonstrated need and what each school actually meets</li>
+      <li>Appeal financial aid offers — especially after receiving a competing offer</li>
+      <li>Review SAI calculation annually and apply strategies in the income-determining year</li></ul>
+  <div class="cta-box"><div class="cta-title">Ready to Calculate?</div><p>Free browser-based tool — results instantly.</p><a href="../tools/fafsa-efc.html">Open FAFSA EFC Calculator →</a></div>
+  <p class="disclaimer">For informational purposes only. Not financial, tax, or legal advice. Consult a qualified professional before making major decisions.</p>
+</article>
+<aside class="sidebar">
+  <div class="sidebar-card"><h4>In This Article</h4>      <a class="toc-link" href="#what">What Is EFC / SAI?</a>
+      <a class="toc-link" href="#formula">How It Is Calculated</a>
+      <a class="toc-link" href="#income">Income vs Assets Treatment</a>
+      <a class="toc-link" href="#strategies">Strategies to Reduce EFC</a>
+      <a class="toc-link" href="#timeline">FAFSA Timeline</a>
+      <a class="toc-link" href="#checklist">Financial Aid Checklist</a></div>
+  <div class="sidebar-card"><h4>🧮 Try It Free</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">No signup. Works instantly.</p><a class="sidebar-calc-btn" href="../tools/fafsa-efc.html">Open Calculator →</a></div>
+  <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/college-529-calculator.html">529 Savings</a></li>
+      <li><a href="../tools/gpa-calculator.html">GPA Calculator</a></li>
+      <li><a href="../tools/student-loan-payoff.html">Student Loans</a></li></ul></div>
+</aside></div><footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer></body></html>

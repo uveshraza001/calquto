@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="Word and character counting explained, current platform limits, and why the '300 words per minute' reading-time figure everyone uses is actually wrong.">
+<link rel="canonical" href="https://calquto.com/blog/word-counter-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Word Counter: Count Words, Characters, and Estimate Reading Time — Calquto">
+<meta property="og:description" content="Word and character counting explained, current platform limits, and why the '300 words per minute' reading-time figure everyone uses is actually wrong.">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<title>Word Counter: Count Words, Characters, and Estimate Reading Time — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
+.blog-article strong{color:var(--gray-900);font-weight:600}
+.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
+.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
+.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
+.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
+.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--blue-500)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body>
+<nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Word Counter</div>
+  <h1>Word Counter: Count Words, Characters, and Estimate Reading Time</h1>
+  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 5 min read</span><span>📝 Text Tools</span></div>
+  <a class="hero-cta" href="../tools/word-counter.html">🧮 Open Word Counter</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+  <p>Almost every "X minute read" label at the top of an article is quietly built on a number that's wrong. Most reading-time estimates assume the average adult reads at 300 words per minute — a figure that's been repeated so often it feels like established fact. It isn't, and the real number changes those labels more than you'd expect.</p>
+  <div class="cta-box"><div class="cta-title">🧮 Word Counter</div><p>Free, instant — no signup needed.</p><a href="../tools/word-counter.html">Open Word Counter →</a></div>
+      <h2 id="how">How Word Counting Works</h2>
+    <p>Words are counted by splitting text on whitespace characters (spaces, tabs, newlines). Hyphenated words (e.g., "well-known") typically count as one word, as do compound words. The counter above tracks: <strong>words</strong> (space-delimited tokens), <strong>characters</strong> (every character including spaces), <strong>characters without spaces</strong>, <strong>sentences</strong> (ending in ., !, or ?), <strong>paragraphs</strong> (blocks separated by line breaks), and estimated <strong>reading time</strong>.</p>
+    <div class="illus-wrap"><svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>draft.txt to stats illustration</title>
+<rect x="0" y="0" width="600" height="280" fill="#eff6ff" rx="16"/>
+<rect x="40" y="40" width="230" height="200" rx="10" fill="#0a1628"/>
+<rect x="40" y="40" width="230" height="32" rx="10" fill="#1e293b"/>
+<circle cx="58" cy="56" r="5" fill="#3b82f6"/>
+<text x="74" y="60" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#93c5fd">draft.txt</text>
+<text x="56" y="100" font-family="ui-monospace,monospace" font-size="11" fill="#93c5fd">Lorem ipsum dolor</text>
+<text x="56" y="118" font-family="ui-monospace,monospace" font-size="11" fill="#93c5fd">sit amet consectetur</text>
+<text x="56" y="136" font-family="ui-monospace,monospace" font-size="11" fill="#93c5fd">adipiscing elit...</text>
+<rect x="56" y="210" width="20" height="6" rx="3" fill="#334155"/>
+<rect x="56" y="224" width="160" height="6" rx="3" fill="#334155"/>
+<path d="M 285 130 L 325 130" stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+<defs>
+<marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+<path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/>
+</marker>
+</defs>
+<rect x="335" y="30" width="230" height="220" rx="10" fill="#fff" stroke="#bfdbfe" stroke-width="1.5"/>
+<rect x="335" y="30" width="230" height="32" rx="10" fill="#dbeafe"/>
+<circle cx="353" cy="46" r="5" fill="#16a34a"/>
+<text x="369" y="50" font-family="ui-monospace,monospace" font-size="11" font-weight="600" fill="#1e4fa3">stats</text>
+<text x="367" y="84" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1e4fa3">Words</text>
+<text x="416" y="84" font-family="ui-monospace,monospace" font-size="11" fill="#475569">342</text>
+<text x="367" y="102" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1e4fa3">Characters</text>
+<text x="451" y="102" font-family="ui-monospace,monospace" font-size="11" fill="#475569">1,890</text>
+<text x="367" y="120" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#1e4fa3">Read time</text>
+<text x="444" y="120" font-family="ui-monospace,monospace" font-size="11" fill="#475569">~1.4 min</text>
+<rect x="380" y="232" width="140" height="6" rx="3" fill="#bfdbfe"/>
+</svg><div class="illus-caption">Word count, character count, and reading time, all at once.</div></div>
+    <h2 id="platforms">Character Limits by Platform</h2>
+    <table class='comparison-table'><thead><tr><th>Platform</th><th>Limit</th><th>Notes</th></tr></thead><tbody><tr><td>Twitter/X post (free)</td><td>280 characters</td><td>X Premium extends this to ~25,000</td></tr><tr><td>Instagram caption</td><td>2,200 characters</td><td>Only ~125 visible before "more"</td></tr><tr><td>LinkedIn post</td><td>3,000 characters</td><td>~210 chars visible before "see more"</td></tr><tr><td>Facebook post</td><td>63,206 characters</td><td>No practical limit</td></tr><tr><td>Google meta title</td><td>50–60 characters</td><td>Beyond = truncated in SERPs</td></tr><tr><td>Google meta description</td><td>155–160 characters</td><td>Google rewrites it 60-80% of the time regardless</td></tr><tr><td>SMS text message</td><td>160 characters</td><td>Over = splits into multiple billed messages</td></tr><tr><td>Google Ads headline</td><td>30 characters</td><td>Hard limit</td></tr></tbody></table><div class="illus-wrap"><svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
+<title>Character limits across platforms, to scale</title>
+<rect x="0" y="0" width="600" height="240" fill="#eff6ff" rx="16"/>
+<text x="300" y="26" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Character Limits, to Scale</text>
+
+<text x="150" y="55" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">Google Ads headline (30)</text>
+<rect x="330" y="45" width="8" height="14" rx="2" fill="#2563eb"/>
+
+<text x="150" y="80" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">SMS message (160)</text>
+<rect x="330" y="70" width="43" height="14" rx="2" fill="#2563eb"/>
+
+<text x="150" y="105" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">Twitter/X post, free (280)</text>
+<rect x="330" y="95" width="75" height="14" rx="2" fill="#2563eb"/>
+
+<text x="150" y="130" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">Google meta description (160)</text>
+<rect x="330" y="120" width="43" height="14" rx="2" fill="#3b82f6"/>
+
+<text x="150" y="155" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">Instagram caption (2,200)</text>
+<rect x="330" y="145" width="200" height="14" rx="2" fill="#2563eb"/>
+
+<text x="150" y="180" font-family="Inter, sans-serif" font-size="11.5" fill="#334155">LinkedIn post (3,000)</text>
+<rect x="330" y="170" width="230" height="14" rx="2" fill="#1e4fa3"/>
+
+<text x="300" y="215" font-family="Inter, sans-serif" font-size="11" fill="#64748b" text-anchor="middle">X Premium's 25,000-char limit and Facebook's 63,206 are both off this chart entirely.</text>
+</svg><div class="illus-caption">Bar lengths are proportional to character allowance (capped for readability).</div></div>
+    <h2 id="reading">Reading Time Estimation</h2>
+    <p>The counter above estimates reading time using a research-backed rate rather than the commonly repeated 300 WPM figure — see below for why that distinction matters. A 1,000-word article at a realistic adult reading pace takes a bit over 4 minutes to read. A 2,500-word blog post runs closer to 10-11 minutes. These estimates help set reader expectations through "X minute read" labels, common at the top of blog posts and news articles.</p><div class='highlight-box'><p>💡 The "300 words per minute" figure cited practically everywhere is outdated. A 2019 meta-analysis by Marc Brysbaert, reviewing 190 separate studies and nearly 18,000 participants, found the real average silent reading speed for adult non-fiction is closer to <strong>238 words per minute</strong> — fiction runs slightly faster, around 260 WPM, because its vocabulary tends to use shorter, more familiar words. The inflated 300 WPM number traces back to smaller, older, non-representative studies (often just college students, who read faster than the general population) that got repeated so often they became conventional wisdom. If a site's "X minute read" labels feel consistently optimistic, this is almost certainly why — swapping in 238 WPM produces a noticeably more honest estimate.</p></div>
+    <h2 id="seo">SEO Word Count Guidelines</h2>
+    <p>Google has no minimum word count requirement, but comprehensiveness and depth do correlate with ranking performance in practice. General benchmarks: <strong>blog posts</strong> — 1,200-2,000 words for competitive topics. <strong>Pillar pages / ultimate guides</strong> — 3,000-5,000+ words. <strong>Product pages</strong> — 300-500 words. <strong>Local service pages</strong> — 500-800 words. Quality, depth, and topical coverage matter far more than hitting an arbitrary word count target for its own sake.</p>
+  <h2 id="checklist">Quick Checklist</h2><ul class="checklist">      <li>Keep Twitter/X posts under 240 characters (free tier) to leave room for engagement and reposts</li>
+      <li>Write meta descriptions at 150-155 characters — though expect Google to rewrite them often anyway</li>
+      <li>Preview posts on mobile — what's visible "above the fold" varies significantly by device</li>
+      <li>For SEO blog posts, aim for comprehensive coverage (1,500+ words) rather than a minimum word count</li>
+      <li>Use a realistic 200-240 WPM for reading-time estimates instead of the outdated 300 WPM figure</li>
+      <li>Track character counts for Google Ads copy — headlines must be under 30 characters</li></ul>
+  <div class="cta-box"><div class="cta-title">Ready to Calculate?</div><p>Free browser-based tool — results instantly.</p><a href="../tools/word-counter.html">Open Word Counter →</a></div>
+  <p class="disclaimer">For informational purposes only. Not financial, tax, or legal advice. Consult a qualified professional before making major decisions.</p>
+</article>
+<aside class="sidebar">
+  <div class="sidebar-card"><h4>In This Article</h4>      <a class="toc-link" href="#how">How Word Counting Works</a>
+      <a class="toc-link" href="#platforms">Character Limits by Platform</a>
+      <a class="toc-link" href="#reading">Reading Time Estimation</a>
+      <a class="toc-link" href="#seo">SEO Word Count Guidelines</a>
+      <a class="toc-link" href="#checklist">Content Creator Checklist</a></div>
+  <div class="sidebar-card"><h4>🧮 Try It Free</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">No signup. Works instantly.</p><a class="sidebar-calc-btn" href="../tools/word-counter.html">Open Calculator →</a></div>
+  <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/character-counter.html">Character Counter</a></li>
+      <li><a href="../tools/case-converter.html">Case Converter</a></li>
+      <li><a href="../tools/readability-checker.html">Readability Checker</a></li></ul></div>
+</aside></div><footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer></body></html>
