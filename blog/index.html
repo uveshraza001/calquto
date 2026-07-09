@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="Free guides on personal finance, tax, retirement, career, and everyday calculations — practical, 2026-updated, no fluff.">
+<link rel="canonical" href="https://calquto.com/blog/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blog — Calquto">
+<meta property="og:description" content="Free guides on personal finance, tax, retirement, career, and everyday calculations.">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<title>Blog — Calquto</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--blue-400)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.nav-links a.active{color:#fff}
+.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 2.5rem}
+.hero-inner{max-width:1100px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
+.breadcrumb a{color:var(--blue-300);text-decoration:none}
+.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:800;color:#fff;letter-spacing:-0.5px;margin-bottom:.6rem}
+.blog-hero p{font-size:15px;color:var(--blue-300);max-width:560px;line-height:1.6}
+.filter-bar{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem 0;display:flex;gap:.6rem;flex-wrap:wrap}
+.filter-btn{background:#fff;border:1px solid var(--gray-200);color:var(--gray-700);font-size:13.5px;font-weight:600;padding:.5rem 1rem;border-radius:999px;cursor:pointer;transition:.15s}
+.filter-btn:hover{border-color:var(--blue-400);color:var(--blue-600)}
+.filter-btn.active{background:var(--blue-500);border-color:var(--blue-500);color:#fff}
+.blog-grid{max-width:1100px;margin:0 auto;padding:1.75rem 1.5rem 5rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem}
+.blog-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.4rem;text-decoration:none;display:flex;flex-direction:column;gap:.6rem;transition:.15s}
+.blog-card:hover{border-color:var(--blue-400);box-shadow:0 4px 16px rgba(37,99,235,.08);transform:translateY(-2px)}
+.blog-cat{align-self:flex-start;font-size:11.5px;font-weight:700;padding:.25rem .65rem;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.blog-card h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:16.5px;font-weight:700;color:var(--gray-900);line-height:1.35}
+.blog-card p{font-size:13.5px;color:var(--gray-500);line-height:1.6}
+.no-results{text-align:center;padding:3rem;color:var(--gray-500);font-size:14px;display:none}
+.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--blue-400)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--blue-400);text-decoration:none}
+</style>
+</head><body>
+<nav class="site-nav">
+  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
+  <ul class="nav-links">
+    <li><a href="../featured.html">⭐ Featured</a></li>
+    <li><a href="../finance.html">Finance</a></li>
+    <li><a href="../tax.html">Tax</a></li>
+    <li><a href="../work-career.html">Work &amp; Career</a></li>
+    <li><a href="../benefits-insurance.html">Benefits</a></li>
+    <li><a href="../education.html">Education</a></li>
+    <li><a href="../converters.html">Converters</a></li>
+    <li><a href="../developer-tools.html">Developer</a></li>
+    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
+    <li><a href="../date-time-tools.html">Date/Time</a></li>
+    <li><a href="../health.html">Health</a></li>
+    <li><a href="../everyday-tools.html">Everyday</a></li>
+    <li><a href="index.html" class="active">Blog</a></li>
+  </ul>
+</nav>
+<div class="blog-hero"><div class="hero-inner">
+  <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; Blog</div>
+  <h1>The Calquto Blog</h1>
+  <p>Free, practical guides on money, tax, career, and everyday math — updated for 2026, no fluff, no signup.</p>
+</div></div>
+<div class="filter-bar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="Benefits">Benefits</button>
+  <button class="filter-btn" data-filter="Converters">Converters</button>
+  <button class="filter-btn" data-filter="Date/Time">Date/Time</button>
+  <button class="filter-btn" data-filter="Developer">Developer</button>
+  <button class="filter-btn" data-filter="Education">Education</button>
+  <button class="filter-btn" data-filter="Everyday">Everyday</button>
+  <button class="filter-btn" data-filter="Finance">Finance</button>
+  <button class="filter-btn" data-filter="Health">Health</button>
+  <button class="filter-btn" data-filter="SEO/Text">SEO/Text</button>
+  <button class="filter-btn" data-filter="Tax">Tax</button>
+  <button class="filter-btn" data-filter="Work & Career">Work & Career</button>
+</div>
+<div class="blog-grid" id="blogGrid">
+  <a class="blog-card" data-cat="Education" href="529-college-savings-guide.html">
+    <span class="blog-cat" style="color:#ca8a04;background:#ca8a0418">Education</span>
+    <h3>529 College Savings Plan: The Complete Guide</h3>
+    <p>Tax benefits, contribution limits, investment strategies, and how to build a college fund that keeps pace with tuition inflation.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="age-calculator-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>Age Calculator: How to Calculate Exact Age and Date Differences</h3>
+    <p>Calculate your exact age in years, months, and days — plus the eligibility milestones, medical uses, and leap-year quirks most age calculators get wrong.</p>
+  </a>
+  <a class="blog-card" data-cat="Health" href="bmi-calculator-guide.html">
+    <span class="blog-cat" style="color:#e11d48;background:#e11d4818">Health</span>
+    <h3>BMI Calculator: What Your Number Really Means and What to Do About It</h3>
+    <p>BMI ranges explained, the key limitations of this metric, and what to track alongside your BMI for a complete health picture.</p>
+  </a>
+  <a class="blog-card" data-cat="Developer" href="base64-tool-guide.html">
+    <span class="blog-cat" style="color:#4f46e5;background:#4f46e518">Developer</span>
+    <h3>Base64 Encoding: What It Is, Why It Exists, and When to Use It</h3>
+    <p>What Base64 encoding actually does, why it exists, and the one misconception that leads to real security mistakes.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="break-even-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Break-Even Analysis: When Will Your Business Become Profitable?</h3>
+    <p>Calculate your break-even point in units and revenue, understand contribution margin, and use break-even analysis for smarter pricing.</p>
+  </a>
+  <a class="blog-card" data-cat="Benefits" href="cobra-calculator-guide.html">
+    <span class="blog-cat" style="color:#0891b2;background:#0891b218">Benefits</span>
+    <h3>COBRA Insurance: True Cost and Your Best Alternatives</h3>
+    <p>How COBRA pricing works, the real monthly cost, your enrollment window, and cheaper alternatives most people overlook.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="capital-gains-tax-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>Capital Gains Tax: Short-Term vs Long-Term Rates (2026 Guide)</h3>
+    <p>How investment profit is taxed, the one-year holding rule, 2026 rates, and legal strategies to minimize capital gains tax.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="car-depreciation-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Car Depreciation: How Much Value Does Your Car Lose?</h3>
+    <p>The true rate of depreciation by year, which cars hold value best, and how depreciation affects your real cost of driving.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="car-loan-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Car Loan Calculator: Monthly Payment, Total Cost & Dealer Tricks</h3>
+    <p>How auto loan payments are calculated, how dealers profit from financing, and how to get the lowest rate on your next car.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="case-converter-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>Case Converter: Title Case, camelCase, snake_case & All Text Cases</h3>
+    <p>Title Case, camelCase, snake_case and every other text case explained — including the naming-convention mix-up that quietly breaks code reviews.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="character-counter-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>Character Counter: Limits for Twitter, SMS, SEO & All Major Platforms</h3>
+    <p>Character limits for every major platform in 2026 — Twitter/X, Instagram, SMS, Google SERPs — plus how to write effectively within them.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="child-tax-credit-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>Child Tax Credit 2026: Eligibility, Amounts & How to Maximize It</h3>
+    <p>Full guide to the Child Tax Credit — who qualifies, how much you can claim, income phase-outs, and the refundable portion.</p>
+  </a>
+  <a class="blog-card" data-cat="Developer" href="color-picker-guide.html">
+    <span class="blog-cat" style="color:#4f46e5;background:#4f46e518">Developer</span>
+    <h3>Color Picker: HEX, RGB, HSL and Web Color Formats Explained</h3>
+    <p>HEX, RGB, HSL and the newer OKLCH format explained — what each one is actually good for, and where color accessibility rules come in.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="compound-interest-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Compound Interest: The Complete Guide to Growing Money Over Time</h3>
+    <p>How compound interest works, the Rule of 72, frequency effects, and why starting early is the most powerful wealth strategy.</p>
+  </a>
+  <a class="blog-card" data-cat="Date/Time" href="countdown-timer-guide.html">
+    <span class="blog-cat" style="color:#0d9488;background:#0d948818">Date/Time</span>
+    <h3>Countdown Timer: Productivity Techniques and Best Uses</h3>
+    <p>Why a visible countdown changes how you work — Parkinson's Law, the Pomodoro Technique, time-boxing, and the planning bias that makes deadlines necessary.</p>
+  </a>
+  <a class="blog-card" data-cat="Date/Time" href="date-difference-guide.html">
+    <span class="blog-cat" style="color:#0d9488;background:#0d948818">Date/Time</span>
+    <h3>Date Difference Calculator: Count Days, Weeks, Months Between Dates</h3>
+    <p>Calculate exact days, weeks, and months between two dates — plus the calendar-day vs business-day distinction that trips up real deadlines.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="discount-calculator-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>Discount Calculator: Sale Price, Savings & Real Deal Finder</h3>
+    <p>Calculate sale prices, compare deals, find original prices from discounted amounts, and spot inflated 'original' prices.</p>
+  </a>
+  <a class="blog-card" data-cat="Education" href="fafsa-efc-guide.html">
+    <span class="blog-cat" style="color:#ca8a04;background:#ca8a0418">Education</span>
+    <h3>FAFSA EFC (SAI) Explained: How Financial Aid Is Calculated</h3>
+    <p>How your Expected Family Contribution is calculated, what affects it most, and strategies to maximize college financial aid.</p>
+  </a>
+  <a class="blog-card" data-cat="Benefits" href="fsa-vs-hsa-guide.html">
+    <span class="blog-cat" style="color:#0891b2;background:#0891b218">Benefits</span>
+    <h3>FSA vs HSA: Which Healthcare Account Saves You More?</h3>
+    <p>Key differences between FSAs and HSAs, eligibility rules, contribution limits, and which saves more for your situation.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="freelancer-tax-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>Freelancer Taxes in the US: Self-Employment Tax, Quarterly Payments & Deductions</h3>
+    <p>Self-employment tax explained, quarterly estimated payment schedule, top freelancer deductions, and how to avoid a year-end tax surprise.</p>
+  </a>
+  <a class="blog-card" data-cat="Education" href="gpa-calculator-guide.html">
+    <span class="blog-cat" style="color:#ca8a04;background:#ca8a0418">Education</span>
+    <h3>GPA Calculator: How to Calculate, Improve, and Use Your GPA</h3>
+    <p>How GPA is really calculated, weighted vs unweighted scales, and what a 4.0 actually signals to colleges and employers in 2026.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="gas-cost-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>Gas Cost Calculator: Estimate Any Trip or Commute Fuel Cost</h3>
+    <p>How to calculate gas costs for road trips and commutes — plus gas vs electric cost comparison.</p>
+  </a>
+  <a class="blog-card" data-cat="Benefits" href="hsa-calculator-guide.html">
+    <span class="blog-cat" style="color:#0891b2;background:#0891b218">Benefits</span>
+    <h3>HSA Calculator: Maximize Your Health Savings Account</h3>
+    <p>HSA contribution limits, investment strategy, tax savings calculation, and how to use your HSA as a powerful retirement account.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="home-equity-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Home Equity Loans vs HELOCs: When and How to Borrow Against Your Home</h3>
+    <p>How home equity works, the difference between loans and lines of credit, how much you can borrow, and when it makes sense.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="loan-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>How Loan Payments Are Calculated: Amortization Explained</h3>
+    <p>Amortization, the 3 variables that drive every loan payment, how to compare offers, and the true total cost of borrowing.</p>
+  </a>
+  <a class="blog-card" data-cat="Health" href="calorie-calculator-guide.html">
+    <span class="blog-cat" style="color:#e11d48;background:#e11d4818">Health</span>
+    <h3>How Many Calories Do You Need? TDEE Explained</h3>
+    <p>Daily calorie needs by goal, the TDEE formula, why cutting too low backfires, and sustainable approaches to weight management.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="retirement-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>How Much Do You Need to Retire? The Real Numbers</h3>
+    <p>The 4% rule, calculating your retirement number, Social Security timing, and closing the gap between where you are and where you need to be.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="moving-cost-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>How Much Does It Cost to Move? Complete 2026 Pricing Guide</h3>
+    <p>Local vs long-distance moving costs, DIY vs professional movers, hidden fees, and how to get accurate moving quotes.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="home-affordability-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>How Much House Can You Afford? The Real Numbers</h3>
+    <p>The 28/36 rule, true monthly housing costs, down payment planning, and how to stress-test a home purchase before committing.</p>
+  </a>
+  <a class="blog-card" data-cat="Benefits" href="life-insurance-guide.html">
+    <span class="blog-cat" style="color:#0891b2;background:#0891b218">Benefits</span>
+    <h3>How Much Life Insurance Do You Need? The DIME Method</h3>
+    <p>Calculate the right coverage amount, understand term vs whole life, and know when to buy to protect your family optimally.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="tip-calculator-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>How to Calculate a Tip: Quick Math & Bill Splitting Guide</h3>
+    <p>How much to tip in 2026, quick mental math for any bill, fair bill-splitting methods, and what's really behind the tipping-fatigue headlines.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="job-offer-comparison-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>How to Compare Two Job Offers: Total Compensation Framework</h3>
+    <p>A systematic approach to comparing salary, benefits, equity, and career factors across competing job offers.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="invoice-generator-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>How to Create Professional Invoices: Complete Freelancer Guide</h3>
+    <p>How to build invoices that get paid faster — required elements, payment terms, late-payment handling, and what actually speeds up freelancer cash flow.</p>
+  </a>
+  <a class="blog-card" data-cat="Developer" href="password-generator-guide.html">
+    <span class="blog-cat" style="color:#4f46e5;background:#4f46e518">Developer</span>
+    <h3>How to Create Strong Passwords: Complete Security Guide</h3>
+    <p>How password strength actually works, why length beats complexity, and why passkeys are starting to make the whole problem disappear.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="401k-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>How to Maximize Your 401(k): The Complete Guide</h3>
+    <p>Learn how 401k contributions, employer match, and compound growth work to build your retirement nest egg.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="savings-goal-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>How to Reach Any Savings Goal: Timeline, Monthly Target & Strategy</h3>
+    <p>Calculate how long it takes to reach any savings goal and what monthly contributions you need to get there faster.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="freelance-rate-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>How to Set Your Freelance Hourly Rate: The Right Formula</h3>
+    <p>Calculate the minimum rate you need, account for taxes and overhead, research market rates, and avoid the undercharging trap.</p>
+  </a>
+  <a class="blog-card" data-cat="Developer" href="json-formatter-guide.html">
+    <span class="blog-cat" style="color:#4f46e5;background:#4f46e518">Developer</span>
+    <h3>JSON Formatter and Validator: Debug JSON Like a Pro</h3>
+    <p>Debug JSON like a pro — pretty-print vs minify, the validation errors that trip up every developer, and why JSON deliberately has no comment syntax.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="llc-vs-scorp-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>LLC vs S-Corp: Which Business Structure Saves More in Taxes?</h3>
+    <p>How SE tax treatment differs, when S-Corp election makes financial sense, and the compliance costs to factor in.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="car-lease-vs-buy-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Lease vs Buy a Car: The True Financial Comparison</h3>
+    <p>When leasing makes financial sense, how lease payments are calculated, and the common lease traps to avoid.</p>
+  </a>
+  <a class="blog-card" data-cat="Converters" href="length-converter-guide.html">
+    <span class="blog-cat" style="color:#059669;background:#05966918">Converters</span>
+    <h3>Length and Distance Converter: All Units Explained</h3>
+    <p>Length and distance conversions explained — unit origins, the essential conversion factors, and why the meter's definition has changed four times.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="meta-tag-generator-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>Meta Tags: What They Are, Why They Matter for SEO, and How to Write Them</h3>
+    <p>Title tags, meta descriptions, Open Graph, and Twitter/X Cards explained — plus how often Google actually uses the description you wrote.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="credit-card-payoff-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Pay Off Credit Card Debt Fast: Avalanche, Snowball & Timing</h3>
+    <p>Minimum payment traps, avalanche vs snowball methods, and a step-by-step plan to eliminate credit card debt.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="student-loan-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Pay Off Student Loans Faster: 6 Proven Strategies</h3>
+    <p>Avalanche vs snowball for student debt, when to refinance, income-driven repayment options, and Public Service Loan Forgiveness.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="percentage-calculator-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>Percentage Calculator: All 5 Types Explained</h3>
+    <p>The five percentage calculations that cover almost every real-world situation — discounts, raises, grades, tips — plus the math trap most people fall into.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="property-tax-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>Property Tax Explained: How It's Calculated and How to Reduce It</h3>
+    <p>How property taxes work, effective rates by state, how to appeal your assessment, and strategies to lower your annual tax bill.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="readability-checker-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>Readability Score Explained: How to Write Clearer Content</h3>
+    <p>Readability formulas explained, target scores by content type, and why the US federal government is legally required to write in plain language.</p>
+  </a>
+  <a class="blog-card" data-cat="Developer" href="regex-tester-guide.html">
+    <span class="blog-cat" style="color:#4f46e5;background:#4f46e518">Developer</span>
+    <h3>Regular Expressions: A Practical Guide for Developers</h3>
+    <p>Regular expressions explained from first principles — core syntax, common patterns, capturing groups, and the backtracking bug that has taken down real production systems.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="rent-vs-buy-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Rent vs Buy: The True Financial Comparison (With Real Numbers)</h3>
+    <p>Beyond the monthly payment — opportunity cost, equity, maintenance, the break-even point, and when each choice wins.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="roth-ira-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Roth vs Traditional IRA: Which Saves You More?</h3>
+    <p>When Roth beats Traditional and vice versa — with 2026 contribution limits, income limits, and the backdoor Roth explained.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="salary-calculator-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>Salary to Hourly, Monthly, and Annual Pay: Complete Converter</h3>
+    <p>Convert salary between any pay period, calculate take-home pay, evaluate total compensation, and negotiate smarter.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="severance-pay-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>Severance Pay: What to Expect and How to Negotiate More</h3>
+    <p>How severance packages are calculated, what's legally required, negotiation strategies, and tax treatment of severance.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="social-security-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Social Security Benefits: When to Claim for Maximum Lifetime Income</h3>
+    <p>How benefits are calculated, the dramatic impact of claiming age, spousal strategies, and how to estimate your benefit.</p>
+  </a>
+  <a class="blog-card" data-cat="Everyday" href="solar-savings-guide.html">
+    <span class="blog-cat" style="color:#65a30d;background:#65a30d18">Everyday</span>
+    <h3>Solar Panel Savings Calculator: Do Solar Panels Really Pay Off?</h3>
+    <p>True solar ROI calculation — upfront costs, current incentives, payback period, and when solar makes financial sense in 2026.</p>
+  </a>
+  <a class="blog-card" data-cat="Date/Time" href="timezone-converter-guide.html">
+    <span class="blog-cat" style="color:#0d9488;background:#0d948818">Date/Time</span>
+    <h3>Timezone Converter: Master World Time Zones for Meetings and Travel</h3>
+    <p>How time zones actually work, UTC offsets by city, daylight saving complications, and why abbreviations like EST and IST are more ambiguous than they look.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="employee-cost-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>True Cost of an Employee: What Employers Actually Pay</h3>
+    <p>Beyond salary — payroll taxes, benefits, overhead, and how to calculate the fully-loaded cost of any employee.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="slug-generator-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>URL Slugs: What They Are, SEO Best Practices, and How to Create Them</h3>
+    <p>URL slugs explained — formatting rules, SEO best practices, and how a century-old newspaper term ended up naming a piece of every web address.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="federal-tax-bracket-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>US Federal Tax Brackets Explained: Marginal vs Effective Rates</h3>
+    <p>How marginal tax brackets actually work, why your whole income isn't taxed at the top rate, and legal ways to reduce your bill.</p>
+  </a>
+  <a class="blog-card" data-cat="Tax" href="w2-vs-1099-guide.html">
+    <span class="blog-cat" style="color:#dc2626;background:#dc262618">Tax</span>
+    <h3>W-2 vs 1099: Your True Take-Home Pay Comparison</h3>
+    <p>How to calculate the real income difference between employment and contracting — accounting for self-employment tax, benefits, and what markup you need.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="wfh-savings-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>WFH Savings Calculator: What Is Remote Work Worth Financially?</h3>
+    <p>Calculate the true annual value of working from home — commuting, food, clothing, childcare, and how to factor it into job offer comparisons.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="closing-costs-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>What Are Closing Costs? Every Fee Explained</h3>
+    <p>Full breakdown of buyer and seller closing costs, what's negotiable, how to get a Loan Estimate, and where to find real savings.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="refinance-calculator-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>When Does Refinancing Your Mortgage Make Sense? The Math</h3>
+    <p>How to calculate your refinance break-even point, when to refinance vs not, and what to watch out for in the process.</p>
+  </a>
+  <a class="blog-card" data-cat="Finance" href="renovation-roi-guide.html">
+    <span class="blog-cat" style="color:#2563eb;background:#2563eb18">Finance</span>
+    <h3>Which Home Renovations Have the Best ROI? 2026 Data</h3>
+    <p>The renovation projects that add the most value at resale, which ones homeowners overestimate, and how to maximize your renovation investment.</p>
+  </a>
+  <a class="blog-card" data-cat="SEO/Text" href="word-counter-guide.html">
+    <span class="blog-cat" style="color:#db2777;background:#db277718">SEO/Text</span>
+    <h3>Word Counter: Count Words, Characters, and Estimate Reading Time</h3>
+    <p>Word and character counting explained, current platform limits, and why the '300 words per minute' reading-time figure everyone uses is actually wrong.</p>
+  </a>
+  <a class="blog-card" data-cat="Work & Career" href="work-hours-guide.html">
+    <span class="blog-cat" style="color:#7c3aed;background:#7c3aed18">Work & Career</span>
+    <h3>Work Hours Calculator: Calculate Shifts, Overtime & Pay</h3>
+    <p>Calculate total hours worked across any time range, overtime pay, and what different time entries mean for your paycheck.</p>
+  </a>
+</div>
+<div class="no-results" id="noResults">No articles in this category yet.</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
+      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Calquto &middot;
+      <a href="../about.html">About</a> &middot;
+      <a href="../contact.html">Contact</a> &middot;
+      <a href="../privacy-policy.html">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+<script>
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.blog-card');
+const noResults = document.getElementById('noResults');
+buttons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const show = filter === 'all' || card.dataset.cat === filter;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) visibleCount++;
+    });
+    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+  });
+});
+</script>
+</body></html>
