@@ -129,8 +129,17 @@
   }
 
   // ---------- Related tools ----------
+  function hasExistingRelatedSection() {
+    var headings = document.querySelectorAll("h2, h3");
+    for (var i = 0; i < headings.length; i++) {
+      if (/related\s+calculator/i.test(headings[i].textContent)) return true;
+    }
+    return false;
+  }
+
   function renderRelated(slug) {
     if (!slug || !window.CT_RELATED || !window.CT_RELATED[slug]) return;
+    if (hasExistingRelatedSection()) return; // page already has its own — don't duplicate
     var related = window.CT_RELATED[slug];
     if (!related.length) return;
 
@@ -151,7 +160,14 @@
 
     wrap.appendChild(h);
     wrap.appendChild(grid);
-    document.body.appendChild(wrap);
+
+    // Insert BEFORE the footer, not after it (avoid landing below the page)
+    var footer = document.querySelector("footer");
+    if (footer && footer.parentNode) {
+      footer.parentNode.insertBefore(wrap, footer);
+    } else {
+      document.body.appendChild(wrap);
+    }
   }
 
   // ---------- Floating action bar ----------
