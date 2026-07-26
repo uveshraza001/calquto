@@ -8,10 +8,10 @@ USAGE (run from the root of your calquto repo in Codespaces):
     python3 inject_toolbox.py
 """
 import os
-import re
 
-REPO_ROOT = "."  # run from repo root
+REPO_ROOT = "."
 MARKER = "calquto-toolbox-injected"
+SKIP_DIRS = {".git", ".github", "node_modules", ".vscode"}
 
 CSS_TAG = '<link rel="stylesheet" href="/shared/toolbox.css">'
 JS_TAGS = (
@@ -24,19 +24,16 @@ def process_file(path):
         content = f.read()
 
     if MARKER in content:
-        return False  # already injected
+        return False
 
     if "</head>" not in content or "</body>" not in content:
-        return False  # not a full HTML page, skip
+        return False
 
-    # Insert CSS right before </head>
     content = content.replace(
         "</head>",
         f"  {CSS_TAG} <!-- {MARKER} -->\n</head>",
         1,
     )
-
-    # Insert JS right before </body>
     content = content.replace(
         "</body>",
         f"  {JS_TAGS}\n</body>",
@@ -51,10 +48,9 @@ def process_file(path):
 def main():
     updated = 0
     skipped = 0
-    for dirpath, _, filenames in os.walk(REPO_ROOT):
-        # skip common non-page dirs
-        if any(part.startswith(".") for part in dirpath.split(os.sep)):
-            continue
+    for dirpath, dirnames, filenames in os.walk(REPO_ROOT):
+        # prune hidden/system directories from traversal
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS and not d.startswith(".")]
         for name in filenames:
             if name.endswith(".html") or name.endswith(".htm"):
                 path = os.path.join(dirpath, name)
@@ -64,7 +60,7 @@ def main():
                 else:
                     skipped += 1
 
-    print(f"\nDone. Updated {updated} files, skipped {skipped} (already done or not full pages).")
+    print(f"\nDone. Updated {updated} files, skipped {skipped}.")
 
 
 if __name__ == "__main__":
