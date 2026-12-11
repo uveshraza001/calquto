@@ -11,6 +11,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import check_rates
 NAMES={'Alabama':'AL','Alaska':'AK','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorado':'CO','Connecticut':'CT','Delaware':'DE','Florida':'FL','Georgia':'GA','Hawaii':'HI','Idaho':'ID','Illinois':'IL','Indiana':'IN','Iowa':'IA','Kansas':'KS','Kentucky':'KY','Louisiana':'LA','Maine':'ME','Maryland':'MD','Massachusetts':'MA','Michigan':'MI','Minnesota':'MN','Mississippi':'MS','Missouri':'MO','Montana':'MT','Nebraska':'NE','Nevada':'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND','Ohio':'OH','Oklahoma':'OK','Oregon':'OR','Pennsylvania':'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD','Tennessee':'TN','Texas':'TX','Utah':'UT','Vermont':'VT','Virginia':'VA','Washington':'WA','West Virginia':'WV','Wisconsin':'WI','Wyoming':'WY','District of Columbia':'DC'}
+ALIASES={'Washington DC':'District of Columbia','Washington D.C.':'District of Columbia','Washington, D.C.':'District of Columbia','D.C.':'District of Columbia'}
 URLS=['https://taxfoundation.org/data/all/state/state-income-tax-rates-{y}/','https://taxfoundation.org/data/all/state/state-income-tax-rates/']
 def num(x):
     x=float(x); return int(x) if x==int(x) else x
@@ -38,7 +39,7 @@ def parse(html):
     for tr in table.find_all('tr'):
         cells=[c.get_text(' ',strip=True) for c in tr.find_all(['td','th'])]
         if not cells: continue
-        nm=clean(cells[0])
+        nm=clean(cells[0]).rstrip('*').strip(); nm=ALIASES.get(nm,nm)
         if nm not in NAMES: continue
         if len(cells)!=12: raise SystemExit('ERROR: row for %s has %d columns, expected 12. The table layout changed; update the parser.'%(nm,len(cells)))
         if nm not in groups: groups[nm]=[]; order.append(nm)
@@ -67,13 +68,18 @@ def parse(html):
         if cr: rec['cr']=cr
         out[NAMES[nm]]=rec
     return out
+def page_year(text):
+    for pat in (r'State Individual Income Tax Rates and Brackets,?\s*(?:as of [A-Za-z]+ \d{1,2},\s*)?(20\d\d)',r'(20\d\d)\s+State Income Tax Rates and Brackets'):
+        m=re.search(pat,text)
+        if m: return int(m.group(1))
+    return None
 def fetch(year):
     import requests
     for u in URLS:
         url=u.format(y=year)
         r=requests.get(url,headers={'User-Agent':'Mozilla/5.0 (Calquto rate checker)'},timeout=60)
-        if r.status_code==200 and 'Alabama' in r.text: return r.text,url
-    return None,None
+        if r.status_code==200 and 'Alabama' in r.text: return r.text,url,(year if '{y}' in u else page_year(r.text))
+    return None,None,None
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--year',default='auto'); ap.add_argument('--html'); ap.add_argument('--check',action='store_true'); ap.add_argument('--force',action='store_true'); a=ap.parse_args()
     path=os.path.join(ROOT,'_data/state-rates.json'); cur=json.load(open(path,encoding='utf8')); now=datetime.date.today()
@@ -82,8 +88,8 @@ def main():
         years=[now.year+1,now.year] if a.year=='auto' else [int(a.year)]
         html=None
         for y in years:
-            html,url=fetch(y)
-            if html: year=y; break
+            html,url,fy=fetch(y)
+            if html and fy: year=fy; break
         if not html: print('No newer published table found for %s. Nothing to do.'%years); return 0
     if year<cur['meta']['year']: print('Source is for %s which is older than current data (%s). Nothing to do.'%(year,cur['meta']['year'])); return 0
     new=parse(html); ov=json.load(open(os.path.join(ROOT,'_tools/state-overrides.json'),encoding='utf8')); states={}
