@@ -1,0 +1,1 @@
+C([n('mi','Business miles this year',8000),n('rt','Deduction per mile',.725,'$',.001),n('br','Your combined tax rate',24,'%',.5)],function(v){var d=v.mi*v.rt;return{big:['Mileage deduction',d],rows:[['Tax you save',d*v.br/100],['Per mile',v.rt,'usd2']]}});

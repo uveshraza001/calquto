@@ -1,0 +1,1 @@
+C([n('inc','Gross monthly income',6000,'$'),n('p','Share of income for rent',30,'%',.5),n('o','Other monthly debt payments',400,'$')],function(v){var m=v.inc*v.p/100;return{big:['Rent you can afford',m],rows:[['Rent at 25% of income',v.inc*.25],['Rent at 35% of income',v.inc*.35],['Left after rent and debts (before tax)',v.inc-m-v.o]]}});

@@ -1,0 +1,1 @@
+C([n('r','Stated rate (APR)',5,'%',.01),sel('c','Compounded',12,[[365,'Daily'],[12,'Monthly'],[4,'Quarterly'],[2,'Twice a year'],[1,'Yearly']])],function(v){var c=+v.c,a=(Math.pow(1+v.r/100/c,c)-1)*100;return{big:['Annual percentage yield',a,'pct2'],rows:[['Extra yield from compounding',a-v.r,'pct2']]}});

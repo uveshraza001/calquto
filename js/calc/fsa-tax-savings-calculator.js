@@ -1,0 +1,1 @@
+C([n('c','FSA contribution',3200,'$'),n('t','Combined federal and state tax rate',22,'%',.5)],function(v){var s=v.c*(v.t/100+.0765);return{big:['Yearly tax savings',s],rows:[['Real cost after tax',v.c-s]]}});

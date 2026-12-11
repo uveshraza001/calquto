@@ -1,0 +1,2 @@
+window.CALC={inputs:[{id:'a',label:'Amount today',value:100000,prefix:'$'},{id:'y',label:'Years',value:20,step:1,min:0},{id:'r',label:'Yearly inflation',value:3,suffix:'%',step:.1}],
+compute:function(v){var f=Math.pow(1+v.r/100,v.y);return{big:['What costs this today will cost',v.a*f],rows:[['What this amount will buy, in today\'s dollars',v.a/f],['Purchasing power lost',(1-1/f)*100,'pct']]}}};

@@ -1,0 +1,1 @@
+C([n('p','Principal',10000,'$'),n('r','Yearly rate',5,'%',.01),n('y','Years',3,'',.5)],function(v){var i=v.p*v.r/100*v.y;return{big:['Interest',i],rows:[['Total amount',v.p+i]]}});

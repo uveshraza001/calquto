@@ -1,0 +1,4 @@
+var T={73:26.5,74:25.5,75:24.6,76:23.7,77:22.9,78:22,79:21.1,80:20.2,81:19.4,82:18.5,83:17.7,84:16.8,85:16,86:15.2,87:14.4,88:13.7,89:12.9,90:12.2,91:11.5,92:10.8,93:10.1,94:9.5,95:8.9,96:8.4,97:7.8,98:7.3,99:6.8,100:6.4};
+window.CALC={inputs:[{id:'bal',label:'Account balance on December 31 of last year',value:500000,prefix:'$'},{id:'age',label:'Your age this year',value:75,step:1,min:0}],
+compute:function(v){var a=Math.round(v.age);if(a<73)return{msg:'Required minimum distributions start at age 73 (age 75 if you were born in 1960 or later). Enter an age of 73 or higher to see an amount.'};
+var p=T[Math.min(a,100)],r=v.bal/p;return{big:['Required withdrawal this year',r],rows:[['Distribution period (years)',p,'str'],['Share of your balance',r/v.bal*100,'pct'],['Monthly equivalent',r/12]].map(function(x){if(x[2]==='str')x[1]=p.toFixed(1);return x})}}};

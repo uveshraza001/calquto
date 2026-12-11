@@ -1,0 +1,1 @@
+C([n('f','Future amount',100000,'$'),n('r','Discount rate',5,'%',.1),n('y','Years',20)],function(v){var p=v.f/Math.pow(1+v.r/100,v.y);return{big:['Present value',p],rows:[['Difference',v.f-p]]}});

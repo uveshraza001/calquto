@@ -1,0 +1,4 @@
+window.CALC={inputs:[{id:'b',label:'Total balance of debts to combine',value:18000,prefix:'$'},{id:'r',label:'Average interest rate now',value:22,suffix:'%',step:.1},{id:'p',label:'What you pay each month now',value:600,prefix:'$'},{id:'nr',label:'Rate on the new loan',value:11,suffix:'%',step:.1},{id:'ny',label:'New loan term (years)',value:5,step:.5,min:.5},{id:'f',label:'Fee on the new loan',value:3,suffix:'%',step:.1}],
+compute:function(v){var b=v.b,m=0,i=0,r=v.r/1200;while(b>.005&&m<600){var t=b*r;i+=t;b+=t-v.p;m++}if(m>=600)return{msg:'At today\'s payment the debt would not be paid off. Any lower rate and a fixed term would help.'};
+var n=Math.round(v.ny*12),fee=v.b*v.f/100,L=v.b+fee,np=CQU.pmt(L,v.nr/1200,n),ni=np*n-L,cost=ni+fee;
+return{big:['Total you could save',i-cost],rows:[['Payoff time now',m,'dur'],['Interest if you keep paying as now',i],['New monthly payment',np,'usd2'],['Interest on the new loan',ni],['Fee on the new loan',fee]]}}};

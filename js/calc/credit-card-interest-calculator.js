@@ -1,0 +1,1 @@
+C([n('b','Balance',5000,'$'),n('a','APR',22.99,'%',.01),n('d','Days in the billing cycle',30)],function(v){var i=v.b*v.a/36500*v.d;return{big:['Interest this cycle',i,'usd2'],rows:[['Daily interest',v.b*v.a/36500,'usd2'],['If left unpaid for a year, about',v.b*v.a/100]]}});

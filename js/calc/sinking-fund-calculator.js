@@ -1,0 +1,1 @@
+C([n('t','Amount you need',6000,'$'),n('m','Months until you need it',18),n('r','Yearly interest',4,'%',.1),n('s','Already saved',500,'$')],function(v){var i=v.r/1200,k=v.m,f=i?(Math.pow(1+i,k)-1)/i:k,need=Math.max(0,(v.t-v.s*Math.pow(1+i,k))/f);return{big:['Deposit each month',need],rows:[['Total deposits',need*k],['Interest earned',v.t-v.s-need*k]]}});

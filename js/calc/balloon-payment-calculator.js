@@ -1,0 +1,1 @@
+C([n('L','Loan amount',200000,'$'),n('r','Interest rate',6.5,'%',.01),n('a','Payments are calculated over (years)',30),n('t','Balloon due after (years)',7)],function(v){var p=pm(v.L,v.r,v.a),b=v.L,i=v.r/1200;for(var k=0;k<Math.round(v.t*12);k++)b=b*(1+i)-p;return{big:['Balloon payment due',Math.max(0,b)],rows:[['Monthly payment',p,'usd2'],['Paid before the balloon',p*v.t*12]]}});

@@ -1,0 +1,1 @@
+C([n('n','Nominal return',8,'%',.1),n('i','Inflation',3,'%',.1)],function(v){var r=((1+v.n/100)/(1+v.i/100)-1)*100;return{big:['Real return',r,'pct2'],rows:[['Quick estimate (return minus inflation)',v.n-v.i,'pct2']]}});

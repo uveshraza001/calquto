@@ -1,0 +1,3 @@
+window.CALC={inputs:[{id:'inc',label:'Gross monthly income',value:6000,prefix:'$'},{id:'pc',label:'Share of income for the car payment',value:12,suffix:'%',step:.5},{id:'dp',label:'Down payment',value:3000,prefix:'$'},{id:'tr',label:'Trade-in value',value:0,prefix:'$'},{id:'r',label:'Loan rate (yearly)',value:7.5,suffix:'%',step:.05},{id:'y',label:'Loan term (years)',value:5,step:1,min:1},{id:'tx',label:'Sales tax',value:7,suffix:'%',step:.1}],
+compute:function(v){var pm=v.inc*v.pc/100,n=Math.round(v.y*12),r=v.r/1200,L=r?pm*(1-Math.pow(1+r,-n))/r:pm*n,tot=L+v.dp+v.tr,pr=tot/(1+v.tx/100);
+return{big:['Most car you can afford',pr],rows:[['Monthly payment',pm,'usd2'],['Loan amount',L],['Sales tax included',tot-pr],['Total paid in interest',pm*n-L]]}}};

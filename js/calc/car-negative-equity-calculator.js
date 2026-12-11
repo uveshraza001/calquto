@@ -1,0 +1,1 @@
+C([n('l','Loan balance on your current car',24000,'$'),n('v','Current market value of the car',19500,'$'),n('p','Price of your next car',30000,'$'),n('d','Cash down',0,'$')],function(v){var ng=Math.max(0,v.l-v.v);return{big:['Amount financed on the new car',v.p+ng-v.d],rows:[['Negative equity rolled in',ng],['Extra you pay compared with the price',ng]]}});

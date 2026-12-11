@@ -1,0 +1,7 @@
+function sim(ds,x,ord){ds=ds.map(function(d){return{b:d.b,r:d.r,m:d.m}});var mo=0,it=0,tot=x;ds.forEach(function(d){tot+=d.m});
+while(ds.some(function(d){return d.b>.005})&&mo<600){mo++;var av=tot;ds.forEach(function(d){if(d.b>.005){var i=d.b*d.r/1200;d.b+=i;it+=i;var p=Math.min(d.m,d.b);d.b-=p;av-=p}});
+ds.filter(function(d){return d.b>.005}).sort(ord).forEach(function(d){if(av>0){var p=Math.min(av,d.b);d.b-=p;av-=p}})}return{m:mo,i:it}}
+var D=[[4500,24,120],[12000,7,250],[2800,19,70],[9000,12,180]],I=[];D.forEach(function(d,k){var n=k+1;I.push({id:'b'+n,label:'Debt '+n+' balance',value:d[0],prefix:'$'},{id:'r'+n,label:'Debt '+n+' interest rate',value:d[1],suffix:'%',step:.1},{id:'m'+n,label:'Debt '+n+' minimum payment',value:d[2],prefix:'$'})});I.push({id:'x',label:'Extra you can pay each month',value:300,prefix:'$'});
+window.CALC={inputs:I,compute:function(v){var ds=[];for(var n=1;n<=4;n++)if(v['b'+n]>0)ds.push({b:v['b'+n],r:v['r'+n],m:v['m'+n]});if(!ds.length)return{msg:'Enter at least one debt balance.'};
+var s=sim(ds,v.x,function(a,b){return a.b-b.b}),a=sim(ds,v.x,function(a,b){return b.r-a.r}),w=a.i<=s.i?'Avalanche':'Snowball';
+return{big:['Interest saved by the cheaper method',Math.abs(s.i-a.i)],rows:[['Snowball (smallest balance first): debt-free in',s.m,'dur'],['Snowball: total interest',s.i],['Avalanche (highest rate first): debt-free in',a.m,'dur'],['Avalanche: total interest',a.i],['Cheaper method',w,'str']]}}};

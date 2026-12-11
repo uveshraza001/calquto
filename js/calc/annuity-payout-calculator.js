@@ -1,0 +1,1 @@
+C([n('b','Amount to pay out',500000,'$'),n('r','Yearly rate',4,'%',.1),n('y','Years of payments',25)],function(v){var p=pm(v.b,v.r,v.y);return{big:['Monthly payout',p,'usd2'],rows:[['Total paid out',p*v.y*12],['Interest earned',p*v.y*12-v.b]]}});

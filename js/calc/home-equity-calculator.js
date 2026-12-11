@@ -1,0 +1,1 @@
+C([n('v','Home value',450000,'$'),n('b','Mortgage balance',280000,'$'),n('lt','Maximum loan-to-value lenders allow',85,'%',1)],function(v){return{big:['Your home equity',v.v-v.b],rows:[['Loan-to-value ratio',v.v?v.b/v.v*100:0,'pct'],['You could borrow up to',Math.max(0,v.v*v.lt/100-v.b)]]}});

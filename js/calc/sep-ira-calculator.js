@@ -1,0 +1,1 @@
+C([n('np','Net self-employment profit',100000,'$'),n('lim','Annual limit',72000,'$')],function(v){var e=v.np-setax(v.np)/2;return{big:['Maximum contribution',Math.min(v.lim,e*.2)],rows:[['Profit after half of SE tax',e],['20% of that amount',e*.2]]}});

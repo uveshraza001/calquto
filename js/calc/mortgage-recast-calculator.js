@@ -1,0 +1,1 @@
+C([n('b','Current balance',300000,'$'),n('r','Interest rate',6.5,'%',.01),n('y','Years left',27),n('l','Lump sum to pay',50000,'$')],function(v){var a=pm(v.b,v.r,v.y),c=pm(v.b-v.l,v.r,v.y);return{big:['New monthly payment',c,'usd2'],rows:[['Current payment',a,'usd2'],['Monthly saving',a-c,'usd2']]}});

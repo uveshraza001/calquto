@@ -1,0 +1,1 @@
+C([n('p','Property price',350000,'$'),n('r','Yearly rent',30000,'$'),n('e','Yearly operating costs (taxes, insurance, repairs, vacancy)',10000,'$')],function(v){var noi=v.r-v.e;return{big:['Cap rate',v.p?noi/v.p*100:0,'pct2'],rows:[['Net operating income',noi],['Gross yield',v.p?v.r/v.p*100:0,'pct2']]}});

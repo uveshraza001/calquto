@@ -1,0 +1,1 @@
+C([n('a','Loan amount',500,'$'),n('f','Fee per $100 borrowed',15,'$'),n('d','Loan length (days)',14)],function(v){var fee=v.a/100*v.f;return{big:['Equivalent APR',v.a&&v.d?fee/v.a*365/v.d*100:0,'pct'],rows:[['Fee',fee,'usd2'],['Total to repay',v.a+fee,'usd2']]}});

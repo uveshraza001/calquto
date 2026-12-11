@@ -1,0 +1,1 @@
+C([n('b','Balance',9000,'$'),n('r','Interest rate',19,'%',.01),n('p','Monthly payment',350,'$')],function(v){var a=pay(v.b,v.r,v.p);if(!isFinite(a.m))return{msg:'This payment does not cover the interest. Raise it.'};return{big:['Time to pay off',a.m,'dur'],rows:[['Total interest',a.i],['Total paid',v.b+a.i]]}});

@@ -1,0 +1,1 @@
+C([n('v','Home value today',400000,'$'),n('a','Yearly appreciation',3.5,'%',.1),n('y','Years',10)],function(v){var f=v.v*Math.pow(1+v.a/100,v.y);return{big:['Future home value',f],rows:[['Gain in value',f-v.v],['Total growth',v.v?(f/v.v-1)*100:0,'pct']]}});

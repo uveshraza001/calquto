@@ -1,0 +1,1 @@
+C([n('b','Loan balance',45000,'$'),n('r','Interest rate',6.5,'%',.01)],function(v){var a=pm(v.b,v.r,10),b=pm(v.b,v.r,20),c=pm(v.b,v.r,25);return{big:['10-year payment',a,'usd2'],rows:[['20-year payment',b,'usd2'],['25-year payment',c,'usd2'],['Interest, 10 years',a*120-v.b],['Interest, 20 years',b*240-v.b],['Interest, 25 years',c*300-v.b]]}});

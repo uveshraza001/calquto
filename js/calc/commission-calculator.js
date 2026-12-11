@@ -1,0 +1,1 @@
+C([n('s','Total sales',200000,'$'),n('q','Quota',150000,'$'),n('r1','Commission up to quota',5,'%',.1),n('r2','Commission above quota',8,'%',.1),n('b','Base pay for the period',3000,'$')],function(v){var c=Math.min(v.s,v.q)*v.r1/100+Math.max(0,v.s-v.q)*v.r2/100;return{big:['Total pay',v.b+c],rows:[['Commission earned',c],['Base pay',v.b]]}});

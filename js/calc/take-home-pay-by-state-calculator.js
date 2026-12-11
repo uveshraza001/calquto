@@ -1,0 +1,7 @@
+(function(){var o=Object.keys(ST).map(function(c){return[c,ST[c].n]}).sort(function(a,b){return a[1]<b[1]?-1:1});
+C([n('sal','Yearly salary',85000,'$'),sel('fs','Filing status','single',FS),sel('st','Your state','CA',o),n('k','Pre-tax 401(k) contribution',5000,'$')],function(v){
+var fed=tx(v.sal-v.k-sd(v.fs),v.fs),f=CQTax.fica(v.sal,v.fs),fica=f.ss+f.medicare;
+function net(c){var s=stateTax(c,v.fs,v.sal,v.k);return{s:s,t:v.sal-v.k-fed-fica-s}}
+var all=Object.keys(ST).map(function(c){var r=net(c);return{c:c,n:ST[c].n,s:r.s,t:r.t}}).sort(function(a,b){return b.t-a.t}),me=all.filter(function(x){return x.c===v.st})[0],rank=all.indexOf(me)+1;
+var rows=all.map(function(x,i){var b=x.c===v.st;return[(b?'<b>':'')+(i+1)+(b?'</b>':''),(b?'<b>':'')+x.n+(b?'</b>':''),CQU.usd(x.s),CQU.usd(x.t),CQU.usd(x.t/12)]});
+var old=ST_META.year<new Date().getFullYear()?'State rates shown are for '+ST_META.year+'. Check your state revenue department for newer figures. ':'';return{msg:old+(ST[v.st].note||''),big:['Take-home pay in '+me.n+' per year',me.t],rows:[['Take-home per month',me.t/12],['Federal income tax',fed],['Social Security and Medicare',fica],['State income tax',me.s],['State tax as a share of salary',v.sal?me.s/v.sal*100:0,'pct'],['Rank among all 51 (1 = keeps the most)',rank+' of 51','str']],table:{title:'Take-home pay in every state, highest first',head:['Rank','State','State income tax','Take-home per year','Take-home per month'],rows:rows}}})})();

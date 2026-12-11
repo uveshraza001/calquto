@@ -1,0 +1,1 @@
+C([n('L','Loan balance',300000,'$'),n('r','Interest rate',6.5,'%',.01),n('y','Years left',30)],function(v){var p=pm(v.L,v.r,v.y),a=pay(v.L,v.r,p),b=pay(v.L,v.r,p*13/12);return{big:['Interest you save',a.i-b.i],rows:[['Monthly payment',p,'usd2'],['Payoff time, monthly',a.m,'dur'],['Payoff time, biweekly',b.m,'dur'],['Time saved',a.m-b.m,'dur']]}});

@@ -1,0 +1,1 @@
+C([n('fc','Fixed costs',6000,'$'),n('p','Price per unit',50,'$',.01),n('vc','Variable cost per unit',20,'$',.01)],function(v){var c=v.p-v.vc;if(c<=0)return{msg:'Your price must be higher than the variable cost per unit.'};var u=v.fc/c;return{big:['Units to break even',Math.ceil(u),'num'],rows:[['Revenue at break-even',Math.ceil(u)*v.p],['Profit per unit',c,'usd2']]}});

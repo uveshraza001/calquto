@@ -1,0 +1,1 @@
+C([n('p','Monthly payment you can afford',500,'$'),n('r','Interest rate',7.5,'%',.01),n('y','Term (years)',5,'',.5)],function(v){var i=v.r/1200,k=Math.round(v.y*12),L=i?v.p*(1-Math.pow(1+i,-k))/i:v.p*k;return{big:['Loan you can afford',L],rows:[['Total paid',v.p*k],['Total interest',v.p*k-L]]}});

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<meta name="description" content="The mortgage payment formula explained step by step, what escrow adds, why early payments are mostly interest, and ways to lower your payment.">
+<link rel="canonical" href="https://calquto.com/blog/mortgage-payment-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Calculate Your Mortgage Payment (With a Worked Example) — Calquto">
+<meta property="og:description" content="The mortgage payment formula explained step by step, what escrow adds, why early payments are mostly interest, and ways to lower your payment.">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<title>How to Calculate Your Mortgage Payment (With a Worked Example) — Calquto</title>
+<style>
+:root{;;;;;;;;;;;;;--radius:12px;--radius-sm:8px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Schibsted',sans-serif;background:var(--cq-soft);color:var(--cq-ink);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:#0f172a;padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Schibsted',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--cq-green)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nav-links a{color:var(--cq-muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a:hover{color:#fff}
+.blog-hero{background:linear-gradient(135deg,#0f172a 0%,#0f172a 100%);padding:3rem 1.5rem 3.5rem}
+.hero-inner{max-width:860px;margin:0 auto}
+.breadcrumb{font-size:13px;color:var(--cq-muted);margin-bottom:1rem}
+.breadcrumb a{color:var(--cq-muted);text-decoration:none}
+.blog-hero h1{font-family:'Schibsted',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--cq-muted);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:#1d4ed8;color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
+@media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
+.blog-article h2{font-family:'Schibsted',sans-serif;font-size:1.35rem;font-weight:800;color:var(--cq-ink);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--cq-line)}
+.blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--cq-ink);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--cq-ink);margin-bottom:1.1rem}
+.blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--cq-ink);margin-bottom:.5rem}
+.blog-article strong{color:var(--cq-ink);font-weight:600}
+.highlight-box{background:var(--cq-soft);border-left:4px solid #1d4ed8;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:var(--cq-ink);line-height:1.7}
+.illus-wrap{background:var(--cq-bg);border:1px solid var(--cq-line);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--cq-muted);margin-top:.75rem;font-style:italic}
+.comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
+.comparison-table th{background:#0f172a;color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--cq-line);color:var(--cq-ink)}
+.comparison-table tr:nth-child(even) td{background:var(--cq-soft)}
+.val-good{color:#1d4ed8;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--cq-green);font-weight:700}
+.cta-box{background:#0f172a;border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Schibsted',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--cq-muted);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.checklist{list-style:none;padding:0;margin-bottom:1.1rem}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--cq-ink);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
+.disclaimer{font-size:13px;color:var(--cq-muted);border-top:1px solid var(--cq-line);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.sidebar{position:sticky;top:80px}
+.sidebar-card{background:var(--cq-bg);border:1px solid var(--cq-line);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--cq-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--cq-muted);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--cq-line)}
+.toc-link:last-child{border-bottom:none}
+.toc-link:hover{color:var(--cq-green)}
+.sidebar-card ul{list-style:none;padding:0}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--cq-line)}
+.sidebar-card ul li:last-child{border-bottom:none}
+.sidebar-card ul li a{font-size:13.5px;color:var(--cq-green);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:#1d4ed8;color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:#0f172a;color:var(--cq-muted);padding:3rem 2rem 1.5rem;margin-top:auto}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{max-width:1300px;padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-logo{font-family:'Schibsted',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--cq-green)}
+.footer-tagline{font-size:13px;margin-top:.5rem}
+.footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
+.footer-bottom a{color:var(--cq-green);text-decoration:none}
+</style>
+  <link rel="stylesheet" href="../css/site.css"> <!-- calquto-toolbox-injected -->
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Article", "headline": "How to Calculate Your Mortgage Payment (With a Worked Example)", "description": "The mortgage payment formula explained step by step, what escrow adds, why early payments are mostly interest, and ways to lower your payment.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "mainEntityOfPage": "https://calquto.com/blog/mortgage-payment-guide.html", "author": {"@type": "Organization", "name": "Calquto editorial team", "url": "https://calquto.com/editorial-policy.html"}, "publisher": {"@type": "Organization", "name": "Calquto", "url": "https://calquto.com/"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much house can I afford?", "acceptedAnswer": {"@type": "Answer", "text": "Many lenders prefer housing costs near 28 percent of gross income and total debt near 36 percent, but you should set a budget that leaves room for savings and repairs."}}, {"@type": "Question", "name": "Does a lower rate always mean a better loan?", "acceptedAnswer": {"@type": "Answer", "text": "Not if it comes with high fees or points. Compare the APR and the total cost over the time you expect to keep the loan."}}, {"@type": "Question", "name": "Can I lower my payment later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by refinancing to a lower rate, recasting after a large lump sum payment, or removing mortgage insurance once you have enough equity."}}, {"@type": "Question", "name": "What is the difference between APR and interest rate?", "acceptedAnswer": {"@type": "Answer", "text": "The interest rate is the cost of borrowing the loan amount. The APR also includes fees and points, so it shows the yearly cost of the loan more fully."}}, {"@type": "Question", "name": "Should I pay points to lower my rate?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you will keep the loan long enough to pass the break-even point, usually several years."}}]}]</script>
+</head><body>
+<div class="cq-top"><div class="cq-wrap"><a class="cq-logo" href="../index.html"><span class="cq-mark" aria-hidden="true">=</span>Calquto</a><div class="cq-menu" role="navigation" aria-label="Main"><a href="../paycheck-tax.html">Paycheck &amp; tax</a><a href="../home-buying.html">Home buying</a><a href="../retirement-savings.html">Retirement</a><a href="../loans-debt.html">Loans &amp; debt</a><a href="../blog/index.html">Guides</a></div></div></div>
+
+<div class="blog-hero"><div class="hero-inner">
+<div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Mortgage Calculator</div>
+<h1>How to Calculate Your Mortgage Payment (With a Worked Example)</h1>
+<div class="hero-meta"><span>December 2026</span><span>4 min read</span><span>Home</span></div>
+<a class="hero-cta" href="../tools/mortgage-calculator.html">Open Mortgage Calculator</a>
+</div></div>
+<div class="blog-layout">
+<article class="blog-article">
+<p>Your mortgage payment is the number that decides how much house you can really afford. It looks simple on a lender's quote, but it is built from several parts, and understanding each one helps you compare loans and spot where you can save. This guide shows the formula, a full worked example and the levers that change the result.</p>
+<div class="cta-box"><div class="cta-title">Mortgage Calculator</div><p>Free, instant results, no signup required.</p><a href="../tools/mortgage-calculator.html">Open Mortgage Calculator →</a></div>
+<h2 id="formula">The mortgage payment formula</h2>
+<p>The principal and interest portion of a fixed-rate loan comes from a standard formula: M = P × r(1+r)^n ÷ ((1+r)^n − 1). Here P is the loan amount, r is the monthly interest rate (the yearly rate divided by 12) and n is the number of monthly payments.</p>
+<p>You do not need to do this by hand, because a calculator does it instantly, but knowing the inputs shows why rate and term matter so much. A small change in r compounds over 360 payments.</p>
+<h2 id="example">A worked example</h2>
+<p>Take a $320,000 loan at 6.5 percent for 30 years. The principal and interest payment is about $2,022.62 a month. Over 30 years you would pay roughly $728,000 in total, of which about $408,000 is interest.</p>
+<p>In the first month, $1,733 of the payment is interest and only $289 reduces the balance. That is why a mortgage feels slow to pay down at first.</p>
+<h2 id="piti">What escrow adds: taxes and insurance</h2>
+<p>Most lenders collect property tax and homeowners insurance with your payment and hold them in escrow. If the home is worth $400,000, a 1.1 percent tax rate adds about $367 a month and $1,500 of yearly insurance adds $125. The full payment in this example is about $2,514, often called PITI for principal, interest, taxes and insurance.</p>
+<p>If you put down less than 20 percent on a conventional loan, mortgage insurance adds more, and some homes also carry HOA fees.</p>
+<h2 id="levers">What moves your payment</h2>
+<p>Rate: each quarter point matters. On a $320,000 loan, the payment changes by roughly $50 a month for each half point.</p>
+<p>Term: a 15-year loan has a higher payment but costs far less interest than a 30-year loan.</p>
+<p>Down payment: a larger down payment lowers the loan, and putting 20 percent down avoids mortgage insurance on most conventional loans.</p>
+<p>Extra payments: adding to principal shortens the loan and cuts interest, and it works best early in the loan.</p>
+<h2 id="compare">How to compare loan offers</h2>
+<p>Compare the APR, which includes fees, and not only the rate. Ask for a loan estimate from several lenders on the same day so the rates are comparable. Look at closing costs and whether points are being charged to lower the rate, then use a break-even calculation to see if the points pay off.</p>
+<h2 id="mistakes">Common mistakes</h2>
+<p>Shopping by monthly payment alone can push you into a longer, costlier loan. Forgetting taxes, insurance and upkeep underestimates the real cost. Stretching to the lender's maximum leaves little room to save, so set your own budget first.</p>
+<h2 id="fixed-arm">Fixed rate versus adjustable rate</h2>
+<p>A fixed-rate mortgage keeps the same principal and interest payment for the whole term, which makes budgeting simple. An adjustable-rate mortgage starts with a lower rate for a set period and then resets, so the payment can rise or fall.</p>
+<p>An ARM can make sense if you expect to move or refinance before the first reset. If you plan to stay for many years, the certainty of a fixed rate often matters more than the lower starting payment.</p>
+<h2 id="budget">Building a payment you can live with</h2>
+<p>Add up the full monthly cost, including taxes, insurance and upkeep, and compare it with your take-home pay, not your gross income. A good test is whether you could still save every month and handle a surprise repair after paying the mortgage.</p>
+<p>Run several scenarios in the calculator: a larger down payment, a shorter term, a half-point lower rate. Seeing the payment and total interest side by side makes trade-offs concrete.</p>
+<h2 id="checklist">Quick checklist</h2>
+<div class="checklist"><ul><li>Get loan estimates from at least three lenders on the same day</li><li>Compare APR and closing costs, not only the rate</li><li>Budget for tax, insurance and upkeep on top of the payment</li><li>Keep enough savings after closing for repairs</li><li>Ask whether extra payments go to principal</li></ul></div>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>How much house can I afford?</h3><p>Many lenders prefer housing costs near 28 percent of gross income and total debt near 36 percent, but you should set a budget that leaves room for savings and repairs.</p>
+<h3>Does a lower rate always mean a better loan?</h3><p>Not if it comes with high fees or points. Compare the APR and the total cost over the time you expect to keep the loan.</p>
+<h3>Can I lower my payment later?</h3><p>Yes, by refinancing to a lower rate, recasting after a large lump sum payment, or removing mortgage insurance once you have enough equity.</p>
+<h3>What is the difference between APR and interest rate?</h3><p>The interest rate is the cost of borrowing the loan amount. The APR also includes fees and points, so it shows the yearly cost of the loan more fully.</p>
+<h3>Should I pay points to lower my rate?</h3><p>Only if you will keep the loan long enough to pass the break-even point, usually several years.</p>
+<div class="disclaimer">This guide is general information for planning and is not tax, legal or financial advice. Rules and figures change, so confirm important decisions with an official source or a qualified professional. Reviewed December 2026 by the <a href="../editorial-policy.html">Calquto editorial team</a>.</div>
+</article>
+<aside class="sidebar"><div class="sidebar-card"><h4>In This Article</h4> <a class="toc-link" href="#formula">The mortgage payment formula</a> <a class="toc-link" href="#example">A worked example</a> <a class="toc-link" href="#piti">What escrow adds: taxes and insurance</a> <a class="toc-link" href="#levers">What moves your payment</a> <a class="toc-link" href="#compare">How to compare loan offers</a> <a class="toc-link" href="#mistakes">Common mistakes</a> <a class="toc-link" href="#fixed-arm">Fixed rate versus adjustable rate</a> <a class="toc-link" href="#budget">Building a payment you can live with</a> <a class="toc-link" href="#checklist">Quick checklist</a> <a class="toc-link" href="#faq">FAQ</a></div> <div class="sidebar-card"><h4>Try It Free</h4><p style="font-size:13px;color:var(--cq-muted);margin-bottom:.5rem">No signup. Works in your browser.</p><a class="sidebar-calc-btn" href="../tools/mortgage-calculator.html">Open Calculator →</a></div> <div class="sidebar-card"><h4>Related Tools</h4><ul><li><a href="../tools/amortization-schedule-calculator.html">Amortization Schedule</a></li><li><a href="../tools/extra-mortgage-payment-calculator.html">Extra Payment Calculator</a></li><li><a href="../tools/pmi-calculator.html">PMI Calculator</a></li><li><a href="../tools/home-affordability.html">Home Affordability</a></li></ul></div></aside>
+</div>
+<footer class="cq-foot"><div class="cq-wrap"><div class="cq-cols"><div><h2><a href="../paycheck-tax.html">Paycheck and tax</a></h2><a href="../tools/salary-calculator.html">Salary &amp; Paycheck Calculator</a><a href="../tools/federal-tax-bracket.html">Federal Tax Bracket Calculator</a><a href="../tools/freelancer-tax-estimator.html">Freelancer Tax Estimator</a><a href="../tools/w2-vs-1099-calculator.html">W-2 vs 1099 Tax Comparison</a><a href="../tools/overtime-pay-calculator.html">Overtime Pay Calculator</a><a href="../tools/capital-gains-tax.html">Capital Gains Tax Calculator</a><a class="cq-all" href="../paycheck-tax.html">All 39 calculators</a></div><div><h2><a href="../home-buying.html">Home buying</a></h2><a href="../tools/mortgage-calculator.html">Mortgage Calculator</a><a href="../tools/home-affordability.html">Home Affordability Calculator</a><a href="../tools/refinance-calculator.html">Mortgage Refinance Calculator</a><a href="../tools/rent-vs-buy.html">Rent vs Buy Calculator</a><a href="../tools/closing-costs.html">Closing Costs Calculator</a><a href="../tools/property-tax-estimator.html">Property Tax Estimator</a><a class="cq-all" href="../home-buying.html">All 34 calculators</a></div><div><h2><a href="../retirement-savings.html">Retirement and savings</a></h2><a href="../tools/401k-calculator.html">401(k) Contribution Calculator</a><a href="../tools/roth-ira-vs-traditional.html">Roth IRA vs Traditional IRA Calculator</a><a href="../tools/retirement-calculator.html">Retirement Calculator</a><a href="../tools/social-security-calculator.html">Social Security Benefits Estimator</a><a href="../tools/fire-calculator.html">FIRE Number Calculator</a><a href="../tools/hsa-calculator.html">HSA Contribution Calculator</a><a class="cq-all" href="../retirement-savings.html">All 48 calculators</a></div><div><h2><a href="../loans-debt.html">Loans and debt</a></h2><a href="../tools/loan-calculator.html">Loan Calculator</a><a href="../tools/car-loan-calculator.html">Car Loan Calculator</a><a href="../tools/credit-card-payoff.html">Credit Card Payoff Calculator</a><a href="../tools/student-loan-payoff.html">Student Loan Payoff Calculator</a><a class="cq-all" href="../loans-debt.html">All 31 calculators</a></div></div><div class="cq-links"><a href="../calculators.html">All calculators</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../blog/index.html">Guides</a><a href="../privacy-policy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../editorial-policy.html">Editorial policy</a></div><p class="cq-legal">© 2026 Calquto. Estimates for planning, not tax, legal or financial advice.</p></div></footer>
+
+  <script src="/shared/related-tools.js" defer></script>
+  <script src="/shared/toolbox.js" defer></script>
+<script src="../js/site-search.js" defer></script>
+</body></html>

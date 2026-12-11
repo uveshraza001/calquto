@@ -1,0 +1,1 @@
+C([n('b','Starting balance',250000,'$'),n('w','Monthly withdrawal',2000,'$'),n('r','Yearly return',4,'%',.1)],function(v){var b=v.b,k=0,i=v.r/1200;while(b>0&&k<1200){b=b*(1+i)-v.w;k++}return{big:['Your savings last',k>=1200?Infinity:k,'dur'],rows:[['Total withdrawn',v.w*Math.min(k,1200)]]}});

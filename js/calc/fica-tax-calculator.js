@@ -1,0 +1,1 @@
+C([n('w','Yearly wages',90000,'$')],function(v){var ss=Math.min(v.w,wbase())*.062,md=v.w*.0145,ad=Math.max(0,v.w-2e5)*.009;return{big:['Your total FICA tax',ss+md+ad],rows:[['Social Security (6.2%)',ss],['Medicare (1.45%)',md],['Additional Medicare (0.9% above $200,000)',ad],['Your employer also pays',ss+md]]}});

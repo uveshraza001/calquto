@@ -1,0 +1,1 @@
+C([n('p','Property price',300000,'$'),n('r','Monthly rent',2300,'$'),n('e','Costs as a share of rent',35,'%',1)],function(v){var y=v.r*12;return{big:['Gross rental yield',v.p?y/v.p*100:0,'pct2'],rows:[['Net rental yield',v.p?y*(1-v.e/100)/v.p*100:0,'pct2'],['Yearly rent',y],['Yearly profit before mortgage',y*(1-v.e/100)]]}});

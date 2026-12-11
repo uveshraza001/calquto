@@ -1,0 +1,5 @@
+function run(P,r,pay){var b=P,m=0,i=0;while(b>.005&&m<1200){var t=b*r;i+=t;b=b+t-pay;m++;if(b<0)b=0}return{m:m,i:i}}
+window.CALC={inputs:[{id:'p',label:'Current loan balance',value:300000,prefix:'$'},{id:'r',label:'Interest rate (yearly)',value:6.5,suffix:'%',step:.05},{id:'y',label:'Years left on the loan',value:30,step:1,min:1},{id:'x',label:'Extra payment each month',value:200,prefix:'$'}],
+compute:function(v){var n=Math.round(v.y*12),r=v.r/1200,pm=CQU.pmt(v.p,r,n),a=run(v.p,r,pm),b=run(v.p,r,pm+v.x);
+return{big:['Interest you save',a.i-b.i],rows:[['Monthly payment today',pm,'usd2'],['Payoff time with extra payments',b.m,'dur'],['Time saved',a.m-b.m,'dur'],['Total interest without extra',a.i],['Total interest with extra',b.i]]}}};
+withChart(function(v){var n=Math.round(v.y),r=v.r/1200,p=CQU.pmt(v.p,r,Math.round(v.y*12)),a=v.p,b=v.p,A=[a],B=[b];for(var y=1;y<=n;y++){for(var m=0;m<12;m++){a=Math.max(0,a*(1+r)-p);b=Math.max(0,b*(1+r)-p-v.x)}A.push(a);B.push(b)}return{title:'Loan balance over time (years)',x:xs(n),series:[{name:'Normal payments',data:A},{name:'With extra payments',data:B}]}});

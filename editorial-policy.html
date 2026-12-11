@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YPVR518XBT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-YPVR518XBT');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta name="description" content="How Calquto builds, tests, updates and corrects its calculators and guides, the sources we use, and how advertising is kept separate.">
+<link rel="canonical" href="https://calquto.com/editorial-policy.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Editorial policy | Calquto">
+<meta property="og:description" content="How Calquto builds, tests, updates and corrects its calculators and guides, the sources we use, and how advertising is kept separate.">
+<meta property="og:url" content="https://calquto.com/editorial-policy.html">
+<meta property="og:site_name" content="Calquto">
+<meta property="og:image" content="https://calquto.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Us — Calquto">
+<meta name="twitter:description" content="About Calquto — free, fast, browser-based calculators and tools for everyday math, finance, health, and more.">
+<meta name="twitter:image" content="https://calquto.com/og-image.png">
+<title>Editorial policy | Calquto</title>
+<style>
+  :root {
+    ; ; ; ; ; ; ; ;
+    ; ; ; ;
+    ; ; ; --radius: 12px; --radius-sm: 8px;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Schibsted', sans-serif; background:var(--cq-soft); color:var(--cq-ink); line-height:1.7; display:flex; flex-direction:column; min-height:100vh; }
+  .page-hero { background:#0f172a; padding:3rem 2rem; text-align:center; }
+  .page-hero h1 { font-family:'Schibsted', sans-serif; font-size:clamp(28px, 4vw, 40px); font-weight:800; color:#ffffff; letter-spacing:-0.5px; }
+  .page-hero p { color:var(--cq-muted); font-size:15px; margin-top:10px; max-width:480px; margin-left:auto; margin-right:auto; }
+  main { max-width:760px; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+  .card { background:var(--cq-bg); border:1px solid var(--cq-line); border-radius:var(--radius); padding:2rem; margin-bottom:1.25rem; }
+  .card h2 { font-family:'Schibsted', sans-serif; font-size:19px; font-weight:700; margin-bottom:0.85rem; color:var(--cq-ink); }
+  .card p { font-size:14px; color:var(--cq-ink); margin-bottom:0.9rem; }
+  .card ul { margin:0 0 0.9rem 1.2rem; font-size:14px; color:var(--cq-ink); line-height:1.8; }
+  .values-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:14px; margin-top:1rem; }
+  .value-box { background:var(--cq-soft); border:1px solid var(--cq-line); border-radius:10px; padding:1.1rem; }
+  .value-box .icon { font-size:22px; margin-bottom:8px; }
+  .value-box h3 { font-family:'Schibsted', sans-serif; font-size:14px; font-weight:700; color:var(--cq-ink); margin-bottom:4px; }
+  .value-box p { font-size:12.5px; color:var(--cq-ink); margin-bottom:0; }
+  .stats-row { display:flex; gap:1rem; justify-content:center; margin-top:1.5rem; flex-wrap:wrap; }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Schibsted', sans-serif; font-size:26px; font-weight:800; color:#ffffff; }
+  .stat-lbl { font-size:12px; color:var(--cq-muted); margin-top:2px; }
+  nav{background:#0f172a;padding:0 1.25rem 0 2rem;height:60px;display:flex;align-items:center;gap:1.5rem;position:sticky;top:0;z-index:300;border-bottom:1px solid rgba(255,255,255,.06)}
+.nav-logo{font-family:'Schibsted',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}.nav-logo span{color:var(--cq-green)}
+.nav-toggle{display:none;margin-left:auto;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px 6px;line-height:1}
+.nav-links{display:flex;align-items:center;gap:.25rem;list-style:none;flex:1;min-width:0}
+.nav-links li{position:relative}
+.nav-links>li>a{display:block;color:var(--cq-muted);text-decoration:none;font-size:13.5px;font-weight:500;padding:10px;border-radius:6px;transition:color .15s,background .15s;white-space:nowrap}
+.nav-links>li>a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.nav-links li.nav-all{margin-left:auto}
+.nav-links li.nav-all>a{color:#fff;background:#1d4ed8;font-weight:600}
+.nav-links li.nav-all>a:hover{background:#1d4ed8}
+
+.nav-dd{display:none;position:absolute;top:100%;left:0;margin-top:0;background:var(--cq-bg);border:1px solid var(--cq-line);border-radius:var(--radius-sm);box-shadow:0 12px 32px rgba(10,22,40,.18);padding:1.1rem;z-index:300}
+.nav-links li:hover .nav-dd,.nav-links li:focus-within .nav-dd{display:block}
+.mega-grid{display:flex;gap:1.75rem}
+.mega-col{display:flex;flex-direction:column;gap:2px;min-width:200px}
+.mega-col a{display:block;padding:6px 8px;border-radius:6px;font-size:13px;font-weight:500;color:var(--cq-ink);text-decoration:none;white-space:nowrap}
+.mega-col a:hover{background:var(--cq-soft);color:var(--cq-green)}
+.mega-col a.cur{color:var(--cq-green);background:var(--cq-soft)}
+.mega-viewall{display:block;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--cq-line);font-size:12.5px;font-weight:600;color:var(--cq-green);text-decoration:none}
+.mega-viewall:hover{color:var(--cq-green)}
+
+@media (max-width:980px){
+  .nav-links{display:none;position:fixed;top:60px;left:0;right:0;bottom:0;background:#0f172a;flex-direction:column;align-items:stretch;overflow-y:auto;padding:.5rem 1rem 2rem;gap:0}
+  .nav-links.open{display:flex}
+  .nav-links>li>a{color:#fff;padding:13px 6px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav-links li.nav-all{margin-left:0;order:-1}
+  .nav-links li.nav-all>a{text-align:center;margin:.5rem 0 .75rem;border-bottom:none}
+  .nav-dd{position:static;display:block;box-shadow:none;border:none;border-radius:0;background:rgba(255,255,255,.03);padding:.25rem .5rem .75rem}
+  .mega-grid{flex-direction:column;gap:0}
+  .mega-col{min-width:0}
+  .mega-col a{color:var(--cq-muted);padding:9px 10px}
+  .mega-col a:hover{background:rgba(255,255,255,.08);color:#fff}
+  .mega-viewall{color:var(--cq-green);border-top-color:rgba(255,255,255,.1)}
+  .nav-toggle{display:block}
+}
+
+.site-footer{background:#0f172a;color:var(--cq-muted);padding:3rem 1.5rem 1.5rem;margin-top:auto}
+.footer-top{max-width:1300px;margin:0 auto;padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-logo{font-family:'Schibsted',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--cq-green)}
+.footer-tagline{font-size:13px;color:var(--cq-muted);margin-top:.5rem;max-width:420px;line-height:1.6}
+.footer-cols{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:1.75rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.footer-col h4{font-family:'Schibsted',sans-serif;color:#fff;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:.85rem}
+.footer-col a{display:block;color:var(--cq-muted);text-decoration:none;font-size:13px;margin-bottom:.55rem;line-height:1.4}
+.footer-col a:hover{color:#fff}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:1.25rem;font-size:12.5px;color:var(--cq-muted)}
+
+@media (max-width:860px){
+  .footer-cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .footer-cols{grid-template-columns:1fr;gap:1.75rem}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4670357470720216" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/site.css"> <!-- calquto-toolbox-injected -->
+</head>
+<body>
+
+<div class="cq-top"><div class="cq-wrap"><a class="cq-logo" href="index.html"><span class="cq-mark" aria-hidden="true">=</span>Calquto</a><div class="cq-menu" role="navigation" aria-label="Main"><a href="paycheck-tax.html">Paycheck &amp; tax</a><a href="home-buying.html">Home buying</a><a href="retirement-savings.html">Retirement</a><a href="loans-debt.html">Loans &amp; debt</a><a href="blog/index.html">Guides</a></div></div></div>
+
+
+<main class="cq-page cq-text"><h1>Editorial policy</h1>
+<p>This page explains how Calquto's calculators and guides are created, checked, updated and corrected, and how advertising fits in. We publish it so you can judge how far to trust the numbers.</p>
+<h2>Our standards</h2>
+<p>Every calculator must do three things: use a formula or rule that we can state in plain language, show the assumptions it relies on, and say what it leaves out. If we cannot explain how a result is reached, we do not publish the tool. Guides are written to explain the reasoning behind a decision, not to push a product.</p>
+<h2>Sources we rely on</h2>
+<p>For tax and retirement figures we use primary sources: IRS publications, revenue procedures and forms, and Social Security Administration announcements. For mortgage, loan and consumer credit topics we draw on federal agency guidance such as the Consumer Financial Protection Bureau and the Federal Housing Administration and Department of Veterans Affairs program rules, along with standard financial mathematics for payments, interest and compounding. State income tax figures come from the Tax Foundation's yearly compilation of state rates, brackets, deductions and exemptions, which it builds from state statutes and forms. Where a figure changes every year, the calculator page says which year it uses.</p>
+<h2>How calculators are built and tested</h2>
+<p>Formulas are written from the underlying rule, then checked against hand calculations and widely published worked examples. For example, loan payments are compared with the standard amortization formula, and tax results are checked against bracket arithmetic done by hand. We also test edge cases such as zero values and unusually large inputs so the tool fails gracefully instead of showing a misleading number.</p>
+<h2>Keeping figures current</h2>
+<p>Federal tax figures are stored in a single shared data file. When new yearly limits are published, we update that file and review each tool that uses it. Pages carry a review date so you can see when they were last checked. Rates and fees that vary by lender, such as mortgage rates or loan fees, are inputs you enter rather than numbers we assume for you.</p>
+<h2>Corrections</h2>
+<p>We want to know when we get something wrong. Send the calculator name and the values you used through our <a href="contact.html">contact page</a>. We review every report, fix confirmed errors promptly and update the page's review date. If an error could have led someone to a materially wrong figure, we say so on the page.</p>
+<h2>Advertising and independence</h2>
+<p>Calquto earns revenue from advertising shown by third parties, including Google AdSense. Advertising does not affect our calculations, the order in which we present information or what our guides say. We do not accept payment to feature a lender, bank, card or other product within a calculator result. Any future sponsored content would be clearly labeled.</p>
+<h2>Not professional advice</h2>
+<p>Calquto provides general information and estimates for planning. It is not tax, legal, investment or financial advice and is not a substitute for a qualified professional who knows your circumstances. See the full <a href="disclaimer.html">disclaimer</a> and <a href="terms.html">terms</a>.</p>
+<h2>Contact</h2>
+<p>Questions about this policy can be sent to <a href="mailto:hello@calquto.com">hello@calquto.com</a>.</p></main>
+
+<footer class="cq-foot"><div class="cq-wrap"><div class="cq-cols"><div><h2><a href="paycheck-tax.html">Paycheck and tax</a></h2><a href="tools/salary-calculator.html">Salary &amp; Paycheck Calculator</a><a href="tools/federal-tax-bracket.html">Federal Tax Bracket Calculator</a><a href="tools/freelancer-tax-estimator.html">Freelancer Tax Estimator</a><a href="tools/w2-vs-1099-calculator.html">W-2 vs 1099 Tax Comparison</a><a href="tools/overtime-pay-calculator.html">Overtime Pay Calculator</a><a href="tools/capital-gains-tax.html">Capital Gains Tax Calculator</a><a class="cq-all" href="paycheck-tax.html">All 39 calculators</a></div><div><h2><a href="home-buying.html">Home buying</a></h2><a href="tools/mortgage-calculator.html">Mortgage Calculator</a><a href="tools/home-affordability.html">Home Affordability Calculator</a><a href="tools/refinance-calculator.html">Mortgage Refinance Calculator</a><a href="tools/rent-vs-buy.html">Rent vs Buy Calculator</a><a href="tools/closing-costs.html">Closing Costs Calculator</a><a href="tools/property-tax-estimator.html">Property Tax Estimator</a><a class="cq-all" href="home-buying.html">All 34 calculators</a></div><div><h2><a href="retirement-savings.html">Retirement and savings</a></h2><a href="tools/401k-calculator.html">401(k) Contribution Calculator</a><a href="tools/roth-ira-vs-traditional.html">Roth IRA vs Traditional IRA Calculator</a><a href="tools/retirement-calculator.html">Retirement Calculator</a><a href="tools/social-security-calculator.html">Social Security Benefits Estimator</a><a href="tools/fire-calculator.html">FIRE Number Calculator</a><a href="tools/hsa-calculator.html">HSA Contribution Calculator</a><a class="cq-all" href="retirement-savings.html">All 48 calculators</a></div><div><h2><a href="loans-debt.html">Loans and debt</a></h2><a href="tools/loan-calculator.html">Loan Calculator</a><a href="tools/car-loan-calculator.html">Car Loan Calculator</a><a href="tools/credit-card-payoff.html">Credit Card Payoff Calculator</a><a href="tools/student-loan-payoff.html">Student Loan Payoff Calculator</a><a class="cq-all" href="loans-debt.html">All 31 calculators</a></div></div><div class="cq-links"><a href="calculators.html">All calculators</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="blog/index.html">Guides</a><a href="privacy-policy.html">Privacy policy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a href="editorial-policy.html">Editorial policy</a></div><p class="cq-legal">© 2026 Calquto. Estimates for planning, not tax, legal or financial advice.</p></div></footer>
+
+
+<script src="/cookie-consent.js"></script>
+  <script src="/shared/related-tools.js" defer></script>
+  <script src="/shared/toolbox.js" defer></script>
+<script src="js/site-search.js" defer></script>
+</body>
+</html>

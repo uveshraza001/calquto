@@ -1,0 +1,1 @@
+C([n('np','Net self-employment profit',80000,'$')],function(v){var b=v.np*.9235,ss=Math.min(b,wbase())*.124,md=b*.029,t=ss+md;return{big:['Self-employment tax',t],rows:[['Social Security part (12.4%)',ss],['Medicare part (2.9%)',md],['Deductible half of the tax',t/2],['Share of your profit',v.np>0?t/v.np*100:0,'pct']]}});

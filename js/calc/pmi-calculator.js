@@ -1,0 +1,4 @@
+window.CALC={inputs:[{id:'hp',label:'Home price',value:400000,prefix:'$'},{id:'dp',label:'Down payment',value:10,suffix:'%',step:.5},{id:'pr',label:'PMI rate (yearly, % of loan)',value:.8,suffix:'%',step:.05},{id:'r',label:'Mortgage rate (yearly)',value:6.5,suffix:'%',step:.05},{id:'y',label:'Loan term (years)',value:30,step:1,min:1}],
+compute:function(v){var L=v.hp*(1-v.dp/100),mo=L*v.pr/1200;if(v.dp>=20)return{msg:'With 20% or more down, lenders do not usually require PMI.',big:['Monthly PMI',0]};
+var n=Math.round(v.y*12),r=v.r/1200,pm=CQU.pmt(L,r,n),b=L,m=0;while(b>v.hp*.8&&m<n){b=b*(1+r)-pm;m++}
+return{big:['Monthly PMI',mo,'usd2'],rows:[['Loan amount',L],['Principal and interest payment',pm,'usd2'],['Months until you reach 80% of the home value',m,'dur'],['Total PMI paid over that time',mo*m]]}}};

@@ -1,0 +1,1 @@
+C([n('rev','Revenue',50000,'$'),n('cost','Total costs',32000,'$')],function(v){var p=v.rev-v.cost;return{big:['Profit margin',v.rev?p/v.rev*100:0,'pct'],rows:[['Profit',p],['Markup on cost',v.cost?p/v.cost*100:0,'pct']]}});

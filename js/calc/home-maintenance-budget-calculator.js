@@ -1,0 +1,1 @@
+C([n('v','Home value',400000,'$'),n('a','Age of the home (years)',15),n('sq','Square feet',1800)],function(v){var p=v.a<10?1:v.a<30?2:3,y=v.v*p/100;return{big:['Suggested yearly budget',y],rows:[['Rule of thumb used',p,'pct'],['Per month',y/12],['At $1 per square foot',v.sq]]}});

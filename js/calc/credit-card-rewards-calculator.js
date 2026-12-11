@@ -1,0 +1,1 @@
+C([n('sp','Monthly spending on the card',2500,'$'),n('cb','Rewards rate',2,'%',.1),n('fee','Annual fee',95,'$'),n('ob','Sign-up bonus',200,'$')],function(v){var r=v.sp*12*v.cb/100;return{big:['Net rewards per year',r-v.fee],rows:[['Rewards earned',r],['Annual fee',v.fee],['First year with bonus',r-v.fee+v.ob]]}});

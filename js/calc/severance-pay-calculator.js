@@ -1,0 +1,1 @@
+C([n('w','Weeks of severance',12),n('p','Weekly pay before tax',1600,'$'),n('st','State income tax rate',0,'%',.1)],function(v){var g=v.w*v.p,f=g*.22,c=g*.0765,s=g*v.st/100;return{big:['Take-home severance',g-f-c-s],rows:[['Gross severance',g],['Federal withholding (22%)',f],['Social Security and Medicare',c],['State tax',s]]}});

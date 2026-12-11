@@ -1,0 +1,4 @@
+var A=[['cash','Cash and savings',15000],['inv','Investments',40000],['ret','Retirement accounts',120000],['home','Home value',400000],['oa','Other assets',10000]],Lb=[['mort','Mortgage',280000],['car','Car loans',12000],['stu','Student loans',20000],['cc','Credit card debt',3000],['ol','Other debt',0]],I=[];
+A.concat(Lb).forEach(function(x){I.push({id:x[0],label:x[1]+(Lb.indexOf(x)>-1?' (you owe)':''),value:x[2],prefix:'$'})});
+window.CALC={inputs:I,compute:function(v){var a=0,l=0;A.forEach(function(x){a+=v[x[0]]});Lb.forEach(function(x){l+=v[x[0]]});
+return{big:['Your net worth',a-l],rows:[['Total assets',a],['Total debts',l],['Debts as a share of assets',a>0?l/a*100:0,'pct']]}}};

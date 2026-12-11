@@ -1,0 +1,1 @@
+C([n('p','Price',90000,'$'),n('d','Down payment',10,'%',.5),n('r','Interest rate',8.5,'%',.01),n('y','Term (years)',15)],function(v){var L=v.p*(1-v.d/100),m=pm(L,v.r,v.y);return{big:['Monthly payment',m,'usd2'],rows:[['Loan amount',L],['Total interest',m*v.y*12-L],['Down payment',v.p*v.d/100]]}});

@@ -1,0 +1,1 @@
+C([n('c','Cost',40,'$',.01),n('m','Markup',50,'%',.5)],function(v){var p=v.c*(1+v.m/100);return{big:['Selling price',p,'usd2'],rows:[['Profit',p-v.c,'usd2'],['Profit margin',p?(p-v.c)/p*100:0,'pct']]}});

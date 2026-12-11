@@ -1,0 +1,1 @@
+C([n('s','Current salary',70000,'$'),n('r','Raise',4,'%',.1)],function(v){var ns=v.s*(1+v.r/100),d=ns-v.s,m=mg(ns-sd(),'single'),a=d*(1-m-.0765);return{big:['New yearly salary',ns],rows:[['Extra per month before tax',d/12],['Extra per month after tax (estimate)',a/12],['Your federal bracket after the raise',m*100,'pct']]}});

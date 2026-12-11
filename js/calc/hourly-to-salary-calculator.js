@@ -1,0 +1,1 @@
+C([n('h','Hourly rate',28,'$',.01),n('hw','Hours per week',40),n('wk','Weeks worked per year',52)],function(v){var a=v.h*v.hw*v.wk;return{big:['Yearly salary',a],rows:[['Monthly',a/12],['Every two weeks',a/26],['Weekly',v.wk?a/v.wk:0],['Daily (5-day week)',v.h*v.hw/5,'usd2']]}});

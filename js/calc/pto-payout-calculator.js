@@ -1,0 +1,1 @@
+C([n('h','Unused PTO hours',80),n('r','Hourly rate',35,'$',.01),n('st','State income tax rate',0,'%',.1)],function(v){var g=v.h*v.r,f=g*.22,c=g*.0765,s=g*v.st/100;return{big:['Net PTO payout',g-f-c-s],rows:[['Gross payout',g],['Federal withholding (22%)',f],['Social Security and Medicare',c],['State tax',s]]}});

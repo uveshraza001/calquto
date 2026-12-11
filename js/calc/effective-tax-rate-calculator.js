@@ -1,0 +1,1 @@
+C([sel('fs','Filing status','single',FS),n('inc','Gross income',90000,'$')],function(v){var ti=Math.max(0,v.inc-sd(v.fs)),t=tx(ti,v.fs);return{big:['Effective federal tax rate',v.inc>0?t/v.inc*100:0,'pct'],rows:[['Federal income tax',t],['Taxable income',ti],['Marginal bracket',mg(ti,v.fs)*100,'pct']]}});

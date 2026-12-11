@@ -1,0 +1,1 @@
+C([sel('fs','Filing status','single',FS),n('inc','Yearly income',85000,'$'),n('c','Pre-tax 401(k) contribution',10000,'$')],function(v){var a=tx(v.inc-sd(v.fs),v.fs),b=tx(v.inc-v.c-sd(v.fs),v.fs);return{big:['Federal tax you save',a-b],rows:[['Real cost of the contribution',v.c-(a-b)],['Your bracket',mg(v.inc-sd(v.fs),v.fs)*100,'pct']]}});

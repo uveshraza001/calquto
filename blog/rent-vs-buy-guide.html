@@ -10,99 +10,83 @@
 <meta property="og:description" content="Beyond the monthly payment — opportunity cost, equity, maintenance, the break-even point, and when each choice wins.">
 <meta property="og:image" content="https://calquto.com/og-image.png">
 <title>Rent vs Buy: The True Financial Comparison (With Real Numbers) — Calquto</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue-900:#0a1628;--blue-600:#1e4fa3;--blue-500:#2563eb;--blue-400:#3b82f6;--blue-300:#93c5fd;--blue-50:#eff6ff;--gray-900:#0f172a;--gray-800:#1e293b;--gray-700:#334155;--gray-500:#64748b;--gray-200:#e2e8f0;--gray-100:#f1f5f9;--gray-50:#f8fafc;--radius:12px;--radius-sm:8px;}
+:root{;;;;;;;;;;;;;--radius:12px;--radius-sm:8px;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-900);display:flex;flex-direction:column;min-height:100vh}
-.site-nav{background:var(--blue-900);padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
-.nav-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
-.nav-logo span{color:var(--blue-400)}
+body{font-family:'Schibsted',sans-serif;background:var(--cq-soft);color:var(--cq-ink);display:flex;flex-direction:column;min-height:100vh}
+.site-nav{background:#0f172a;padding:.875rem 1.5rem;display:flex;align-items:center;gap:2rem;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Schibsted',sans-serif;font-size:22px;font-weight:800;color:#fff;text-decoration:none;flex-shrink:0}
+.nav-logo span{color:var(--cq-green)}
 .nav-links{display:flex;gap:1.5rem;list-style:none;overflow-x:auto;scrollbar-width:none}
-.nav-links a{color:var(--blue-300);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.nav-links a{color:var(--cq-muted);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
 .nav-links a:hover{color:#fff}
-.blog-hero{background:linear-gradient(135deg,var(--blue-900) 0%,#0d1f3f 100%);padding:3rem 1.5rem 3.5rem}
+.blog-hero{background:linear-gradient(135deg,#0f172a 0%,#0f172a 100%);padding:3rem 1.5rem 3.5rem}
 .hero-inner{max-width:860px;margin:0 auto}
-.breadcrumb{font-size:13px;color:var(--blue-300);margin-bottom:1rem}
-.breadcrumb a{color:var(--blue-300);text-decoration:none}
-.blog-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
-.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--blue-300);margin-bottom:1.5rem}
-.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--blue-500);color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.breadcrumb{font-size:13px;color:var(--cq-muted);margin-bottom:1rem}
+.breadcrumb a{color:var(--cq-muted);text-decoration:none}
+.blog-hero h1{font-family:'Schibsted',sans-serif;font-size:clamp(22px,3.5vw,36px);font-weight:800;color:#fff;letter-spacing:-0.5px;line-height:1.25;margin-bottom:.75rem}
+.hero-meta{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:13px;color:var(--cq-muted);margin-bottom:1.5rem}
+.hero-cta{display:inline-flex;align-items:center;gap:.5rem;background:#1d4ed8;color:#fff;text-decoration:none;padding:.75rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
 .blog-layout{max-width:1060px;margin:0 auto;padding:3rem 1.5rem 5rem;display:grid;grid-template-columns:1fr 280px;gap:3rem;align-items:start}
 @media(max-width:800px){.blog-layout{grid-template-columns:1fr}.sidebar{display:none}}
-.blog-article h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.35rem;font-weight:800;color:var(--gray-900);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--gray-200)}
+.blog-article h2{font-family:'Schibsted',sans-serif;font-size:1.35rem;font-weight:800;color:var(--cq-ink);margin:2.5rem 0 .8rem;padding-top:2rem;border-top:1px solid var(--cq-line)}
 .blog-article h2:first-of-type{border-top:none;padding-top:0;margin-top:0}
-.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--gray-800);margin:1.5rem 0 .5rem}
-.blog-article p{font-size:15.5px;line-height:1.9;color:var(--gray-700);margin-bottom:1.1rem}
+.blog-article h3{font-size:1.05rem;font-weight:700;color:var(--cq-ink);margin:1.5rem 0 .5rem}
+.blog-article p{font-size:15.5px;line-height:1.9;color:var(--cq-ink);margin-bottom:1.1rem}
 .blog-article ul,.blog-article ol{padding-left:1.4rem;margin-bottom:1.1rem}
-.blog-article li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.5rem}
-.blog-article strong{color:var(--gray-900);font-weight:600}
-.highlight-box{background:var(--blue-50);border-left:4px solid var(--blue-500);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
-.highlight-box p{margin:0;font-size:14.5px;color:#1e3a8a;line-height:1.7}
-.illus-wrap{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
-.illus-caption{font-size:12.5px;color:var(--gray-500);margin-top:.75rem;font-style:italic}
+.blog-article li{font-size:15.5px;line-height:1.85;color:var(--cq-ink);margin-bottom:.5rem}
+.blog-article strong{color:var(--cq-ink);font-weight:600}
+.highlight-box{background:var(--cq-soft);border-left:4px solid #1d4ed8;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:1rem 1.25rem;margin:1.5rem 0}
+.highlight-box p{margin:0;font-size:14.5px;color:var(--cq-ink);line-height:1.7}
+.illus-wrap{background:var(--cq-bg);border:1px solid var(--cq-line);border-radius:var(--radius);padding:1.5rem;margin:2rem 0;text-align:center}
+.illus-caption{font-size:12.5px;color:var(--cq-muted);margin-top:.75rem;font-style:italic}
 .comparison-table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:14px;border-radius:var(--radius-sm);overflow:hidden}
-.comparison-table th{background:var(--blue-900);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
-.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--gray-100);color:var(--gray-700)}
-.comparison-table tr:nth-child(even) td{background:var(--gray-50)}
-.val-good{color:#16a34a;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--blue-600);font-weight:700}
-.cta-box{background:var(--blue-900);border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
-.cta-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
-.cta-box p{color:var(--blue-300);font-size:14px;margin-bottom:1rem}
-.cta-box a{display:inline-block;background:var(--blue-500);color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
+.comparison-table th{background:#0f172a;color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.comparison-table td{padding:10px 14px;border-bottom:1px solid var(--cq-line);color:var(--cq-ink)}
+.comparison-table tr:nth-child(even) td{background:var(--cq-soft)}
+.val-good{color:#1d4ed8;font-weight:700}.val-bad{color:#dc2626;font-weight:600}.val-highlight{color:var(--cq-green);font-weight:700}
+.cta-box{background:#0f172a;border-radius:var(--radius);padding:1.75rem;text-align:center;margin:2.5rem 0}
+.cta-title{font-family:'Schibsted',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:.5rem}
+.cta-box p{color:var(--cq-muted);font-size:14px;margin-bottom:1rem}
+.cta-box a{display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;padding:.7rem 1.5rem;border-radius:var(--radius-sm);font-weight:600;font-size:14.5px}
 .checklist{list-style:none;padding:0;margin-bottom:1.1rem}
-.checklist li{font-size:15.5px;line-height:1.85;color:var(--gray-700);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
+.checklist li{font-size:15.5px;line-height:1.85;color:var(--cq-ink);margin-bottom:.6rem;padding-left:1.75rem;position:relative}
 .checklist li::before{content:'✅';position:absolute;left:0;font-size:14px}
-.disclaimer{font-size:13px;color:var(--gray-500);border-top:1px solid var(--gray-200);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
+.disclaimer{font-size:13px;color:var(--cq-muted);border-top:1px solid var(--cq-line);padding-top:1.25rem;margin-top:2.5rem;line-height:1.8}
 .sidebar{position:sticky;top:80px}
-.sidebar-card{background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
-.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--gray-500);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
-.toc-link{display:block;font-size:13.5px;color:var(--gray-600);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card{background:var(--cq-bg);border:1px solid var(--cq-line);border-radius:var(--radius);padding:1.25rem;margin-bottom:1.25rem}
+.sidebar-card h4{font-size:11.5px;font-weight:700;color:var(--cq-muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.85rem}
+.toc-link{display:block;font-size:13.5px;color:var(--cq-muted);text-decoration:none;padding:.35rem 0;border-bottom:1px solid var(--cq-line)}
 .toc-link:last-child{border-bottom:none}
-.toc-link:hover{color:var(--blue-500)}
+.toc-link:hover{color:var(--cq-green)}
 .sidebar-card ul{list-style:none;padding:0}
-.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--gray-100)}
+.sidebar-card ul li{padding:.35rem 0;border-bottom:1px solid var(--cq-line)}
 .sidebar-card ul li:last-child{border-bottom:none}
-.sidebar-card ul li a{font-size:13.5px;color:var(--blue-500);text-decoration:none;font-weight:500}
-.sidebar-calc-btn{display:block;background:var(--blue-500);color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
-.site-footer{background:var(--blue-900);color:var(--blue-300);padding:3rem 2rem 1.5rem;margin-top:auto}
+.sidebar-card ul li a{font-size:13.5px;color:var(--cq-green);text-decoration:none;font-weight:500}
+.sidebar-calc-btn{display:block;background:#1d4ed8;color:#fff;text-align:center;padding:.75rem;border-radius:var(--radius-sm);text-decoration:none;font-weight:600;font-size:14px;margin-top:.85rem}
+.site-footer{background:#0f172a;color:var(--cq-muted);padding:3rem 2rem 1.5rem;margin-top:auto}
 .footer-inner{max-width:1100px;margin:0 auto}
 .footer-top{max-width:1300px;padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,0.08)}
-.footer-logo{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
-.footer-logo span{color:var(--blue-400)}
+.footer-logo{font-family:'Schibsted',sans-serif;font-size:20px;font-weight:800;color:#fff;text-decoration:none}
+.footer-logo span{color:var(--cq-green)}
 .footer-tagline{font-size:13px;margin-top:.5rem}
 .footer-bottom{padding-top:1.25rem;font-size:12.5px;text-align:center}
-.footer-bottom a{color:var(--blue-400);text-decoration:none}
+.footer-bottom a{color:var(--cq-green);text-decoration:none}
 </style>
-  <link rel="stylesheet" href="/shared/toolbox.css"> <!-- calquto-toolbox-injected -->
+  <link rel="stylesheet" href="../css/site.css"> <!-- calquto-toolbox-injected -->
 </head><body>
-<nav class="site-nav">
-  <a class="nav-logo" href="../index.html">Calqu<span>to</span></a>
-  <ul class="nav-links">
-    <li><a href="../featured.html">⭐ Featured</a></li>
-    <li><a href="../finance.html">Finance</a></li>
-    <li><a href="../tax.html">Tax</a></li>
-    <li><a href="../work-career.html">Work &amp; Career</a></li>
-    <li><a href="../benefits-insurance.html">Benefits</a></li>
-    <li><a href="../education.html">Education</a></li>
-    <li><a href="../converters.html">Converters</a></li>
-    <li><a href="../developer-tools.html">Developer</a></li>
-    <li><a href="../seo-text-tools.html">SEO/Text</a></li>
-    <li><a href="../date-time-tools.html">Date/Time</a></li>
-    <li><a href="../health.html">Health</a></li>
-    <li><a href="../everyday-tools.html">Everyday</a></li>
-  </ul>
-</nav>
+<div class="cq-top"><div class="cq-wrap"><a class="cq-logo" href="../index.html"><span class="cq-mark" aria-hidden="true">=</span>Calquto</a><div class="cq-menu" role="navigation" aria-label="Main"><a href="../paycheck-tax.html">Paycheck &amp; tax</a><a href="../home-buying.html">Home buying</a><a href="../retirement-savings.html">Retirement</a><a href="../loans-debt.html">Loans &amp; debt</a><a href="../blog/index.html">Guides</a></div></div></div>
+
 <div class="blog-hero"><div class="hero-inner">
   <div class="breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Blog</a> &rsaquo; Rent vs Buy Calculator</div>
   <h1>Rent vs Buy: The True Financial Comparison (With Real Numbers)</h1>
-  <div class="hero-meta"><span>📅 June 2026</span><span>⏱️ 8 min read</span><span>🏠 Real Estate</span></div>
-  <a class="hero-cta" href="../tools/rent-vs-buy.html">🧮 Open Rent vs Buy Calculator</a>
+  <div class="hero-meta"><span>June 2026</span><span>8 min read</span><span>Real Estate</span></div>
+  <a class="hero-cta" href="../tools/rent-vs-buy.html">Open Rent vs Buy Calculator</a>
 </div></div>
 <div class="blog-layout">
 <article class="blog-article">
   <p>Someone will tell you renting is "throwing money away" at literally every family gathering where the topic of houses comes up. It's a tidy line, and it's mostly wrong. Homeowners throw plenty of money away too — just on different things, spread across enough categories that it's easy to lose track of the total.</p>
-  <div class="cta-box"><div class="cta-title">🧮 Rent vs Buy Calculator</div><p>Free, instant results — no signup required.</p><a href="../tools/rent-vs-buy.html">Open Rent vs Buy Calculator →</a></div>
+  <div class="cta-box"><div class="cta-title">Rent vs Buy Calculator</div><p>Free, instant results — no signup required.</p><a href="../tools/rent-vs-buy.html">Open Rent vs Buy Calculator →</a></div>
       <h2 id="myth">The Homeownership Myth</h2>
     <p>The idea that rent is wasted money ignores a critical fact: <strong>homeowners also 'throw money away'</strong> — on mortgage interest (the majority of early payments), property taxes, insurance, maintenance (1-2% of home value/year), and transaction costs (5-10% to buy and sell). These are real costs that don't build equity.</p>
     <div class="illus-wrap"><svg viewBox="0 0 600 240" xmlns="http://www.w3.org/2000/svg" width="100%" role="img">
@@ -116,7 +100,7 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-9
 <rect x="90" y="150" width="120" height="18" rx="4" fill="#0a1628"/>
 <text x="150" y="163" font-family="Inter, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle">RENT</text>
 <line x1="450" y1="60" x2="450" y2="150" stroke="#94a3b8" stroke-width="2"/>
-<rect x="390" y="150" width="120" height="18" rx="4" fill="#2563eb"/>
+<rect x="390" y="150" width="120" height="18" rx="4" fill="#1d4ed8"/>
 <text x="450" y="163" font-family="Inter, sans-serif" font-size="10.5" fill="#fff" text-anchor="middle">BUY</text>
 <text x="150" y="192" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Flexibility, no equity</text>
 <text x="450" y="192" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">Equity, less flexible</text>
@@ -124,7 +108,7 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-9
 <text x="450" y="208" font-family="Inter, sans-serif" font-size="11" fill="#334155" text-anchor="middle">tax benefits, upkeep cost</text>
 </svg><div class="illus-caption">Neither side is "wasting" money — they're just paying for different things.</div></div>
     <h2 id="buy-costs">True Costs of Homeownership</h2>
-    <p>Monthly costs: mortgage P&I + property taxes + insurance + PMI (if applicable) + HOA + maintenance reserve. Annual costs: closing costs amortized over time (~3% of purchase), selling costs (~6-8% of sale price when you sell), major repairs (roof $8,000-15,000, HVAC $5,000-12,000, foundation issues can reach $30,000+).</p><div class='highlight-box'><p>💡 On a $400,000 home with 20% down at 6.5% (roughly the going 2026 rate): P&I alone is about $2,022/month. Add taxes ($400), insurance ($130), maintenance ($333) = <strong>$2,885 true monthly cost</strong> — often still more than renting the equivalent unit.</p></div>
+    <p>Monthly costs: mortgage P&I + property taxes + insurance + PMI (if applicable) + HOA + maintenance reserve. Annual costs: closing costs amortized over time (~3% of purchase), selling costs (~6-8% of sale price when you sell), major repairs (roof $8,000-15,000, HVAC $5,000-12,000, foundation issues can reach $30,000+).</p><div class='highlight-box'><p>💡 On a $400,000 home with 20% down at 7.2% (close to the late-November 2026 average): P&I alone is about $2,172/month. Add taxes ($400), insurance ($130), maintenance ($333) = <strong>$3,035 true monthly cost</strong> — often still more than renting the equivalent unit.</p></div>
     <h2 id="rent-costs">True Costs of Renting</h2>
     <p>Rent is the ceiling, not the floor, of renting costs. Add: renter's insurance (~$15-20/month), potential pet fees, parking, and the reality that rent can increase annually. However, renters avoid: property tax, maintenance, HOA, PMI, and the transaction costs of buying and selling. These savings are real money.</p>
     <h2 id="opportunity">The Opportunity Cost Calculation</h2>
@@ -151,27 +135,16 @@ body{font-family:'Inter',sans-serif;background:var(--gray-50);color:var(--gray-9
       <a class="toc-link" href="#breakeven">Finding Your Break-Even Point</a>
       <a class="toc-link" href="#when">When Each Choice Wins</a>
       <a class="toc-link" href="#checklist">Decision Checklist</a></div>
-  <div class="sidebar-card"><h4>🧮 Try It Free</h4><p style="font-size:13px;color:#475569;margin-bottom:.5rem">No signup. Works in your browser.</p><a class="sidebar-calc-btn" href="../tools/rent-vs-buy.html">Open Calculator →</a></div>
+  <div class="sidebar-card"><h4>Try It Free</h4><p style="font-size:13px;color:var(--cq-muted);margin-bottom:.5rem">No signup. Works in your browser.</p><a class="sidebar-calc-btn" href="../tools/rent-vs-buy.html">Open Calculator →</a></div>
   <div class="sidebar-card"><h4>Related Tools</h4><ul>      <li><a href="../tools/home-affordability.html">Home Affordability</a></li>
       <li><a href="../tools/mortgage-calculator.html">Mortgage Calculator</a></li>
       <li><a href="../tools/closing-costs.html">Closing Costs</a></li>
       <li><a href="../tools/property-tax-estimator.html">Property Tax</a></li></ul></div>
 </aside>
 </div>
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div class="footer-top">
-      <a class="footer-logo" href="../index.html">Calqu<span>to</span></a>
-      <p class="footer-tagline">Free, fast, browser-based calculators. No signup, nothing stored.</p>
-    </div>
-    <div class="footer-bottom">
-      &copy; 2026 Calquto &middot;
-      <a href="../about.html">About</a> &middot;
-      <a href="../contact.html">Contact</a> &middot;
-      <a href="../privacy-policy.html">Privacy Policy</a>
-    </div>
-  </div>
-</footer>
+<footer class="cq-foot"><div class="cq-wrap"><div class="cq-cols"><div><h2><a href="../paycheck-tax.html">Paycheck and tax</a></h2><a href="../tools/salary-calculator.html">Salary &amp; Paycheck Calculator</a><a href="../tools/federal-tax-bracket.html">Federal Tax Bracket Calculator</a><a href="../tools/freelancer-tax-estimator.html">Freelancer Tax Estimator</a><a href="../tools/w2-vs-1099-calculator.html">W-2 vs 1099 Tax Comparison</a><a href="../tools/overtime-pay-calculator.html">Overtime Pay Calculator</a><a href="../tools/capital-gains-tax.html">Capital Gains Tax Calculator</a><a class="cq-all" href="../paycheck-tax.html">All 39 calculators</a></div><div><h2><a href="../home-buying.html">Home buying</a></h2><a href="../tools/mortgage-calculator.html">Mortgage Calculator</a><a href="../tools/home-affordability.html">Home Affordability Calculator</a><a href="../tools/refinance-calculator.html">Mortgage Refinance Calculator</a><a href="../tools/rent-vs-buy.html">Rent vs Buy Calculator</a><a href="../tools/closing-costs.html">Closing Costs Calculator</a><a href="../tools/property-tax-estimator.html">Property Tax Estimator</a><a class="cq-all" href="../home-buying.html">All 34 calculators</a></div><div><h2><a href="../retirement-savings.html">Retirement and savings</a></h2><a href="../tools/401k-calculator.html">401(k) Contribution Calculator</a><a href="../tools/roth-ira-vs-traditional.html">Roth IRA vs Traditional IRA Calculator</a><a href="../tools/retirement-calculator.html">Retirement Calculator</a><a href="../tools/social-security-calculator.html">Social Security Benefits Estimator</a><a href="../tools/fire-calculator.html">FIRE Number Calculator</a><a href="../tools/hsa-calculator.html">HSA Contribution Calculator</a><a class="cq-all" href="../retirement-savings.html">All 48 calculators</a></div><div><h2><a href="../loans-debt.html">Loans and debt</a></h2><a href="../tools/loan-calculator.html">Loan Calculator</a><a href="../tools/car-loan-calculator.html">Car Loan Calculator</a><a href="../tools/credit-card-payoff.html">Credit Card Payoff Calculator</a><a href="../tools/student-loan-payoff.html">Student Loan Payoff Calculator</a><a class="cq-all" href="../loans-debt.html">All 31 calculators</a></div></div><div class="cq-links"><a href="../calculators.html">All calculators</a><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../blog/index.html">Guides</a><a href="../privacy-policy.html">Privacy policy</a><a href="../terms.html">Terms</a><a href="../disclaimer.html">Disclaimer</a><a href="../editorial-policy.html">Editorial policy</a></div><p class="cq-legal">© 2026 Calquto. Estimates for planning, not tax, legal or financial advice.</p></div></footer>
+
   <script src="/shared/related-tools.js" defer></script>
   <script src="/shared/toolbox.js" defer></script>
+<script src="../js/site-search.js" defer></script>
 </body></html>

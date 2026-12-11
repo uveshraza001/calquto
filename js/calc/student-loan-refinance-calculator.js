@@ -1,0 +1,1 @@
+C([n('b','Loan balance',40000,'$'),n('r','Current rate',6.8,'%',.01),n('y','Years left',10),n('nr','New rate',5,'%',.01),n('ny','New term (years)',10)],function(v){var a=pm(v.b,v.r,v.y),b=pm(v.b,v.nr,v.ny),d=(a*v.y-v.b)-(b*v.ny-v.b);return{big:['Interest you could save',d],rows:[['Payment now',a,'usd2'],['New payment',b,'usd2']]}});

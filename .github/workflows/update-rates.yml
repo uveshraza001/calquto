@@ -1,0 +1,54 @@
+name: Check tax rates
+
+on:
+  schedule:
+    - cron: '0 9 5 * *'     # 5th of every month, 09:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  state-rates:
+    name: Update state income tax rates (opens a pull request for review)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install requests beautifulsoup4
+      - run: python3 _tools/test_parser.py
+      - run: python3 _tools/update_state_rates.py --year auto
+      - run: python3 _tools/check_rates.py
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: rates/state-update
+          commit-message: 'Update state income tax rates'
+          title: 'Update state income tax rates'
+          body-path: _tools/last-report.md
+          add-paths: |
+            _data/state-rates.json
+            js/state-tax-data.js
+
+  federal-reminder:
+    name: Remind me when new IRS figures are due
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: due
+        run: |
+          set +e
+          python3 _tools/check_federal_due.py | tee due.txt
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open a reminder issue
+        if: steps.due.outputs.code == '3'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          title="Update federal tax figures for the new year"
+          if [ -z "$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --title "$title" --body "$(cat due.txt)
+
+          Steps are in _tools/RATES-README.md. Sources: IRS revenue procedure (Oct/Nov), SSA wage base (Oct), IRS 401(k) notice (Oct/Nov)."
+          fi

@@ -1,0 +1,1 @@
+C([n('s','Starting balance',10000,'$'),n('m','Monthly saving',800,'$'),n('r','Yearly return',7,'%',.1)],function(v){var b=v.s,k=0,i=v.r/1200;while(b<1e6&&k<1200){b=b*(1+i)+v.m;k++}return{big:['Time to $1,000,000',k>=1200?Infinity:k,'dur'],rows:[['Total you save',v.s+v.m*k]]}});

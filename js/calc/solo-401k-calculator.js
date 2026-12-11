@@ -1,0 +1,1 @@
+C([n('np','Net self-employment profit',100000,'$'),n('ed','Employee deferral you choose',24500,'$'),n('lim','Total yearly limit',72000,'$')],function(v){var e=v.np-setax(v.np)/2,d=Math.min(v.ed,e),er=e*.2;return{big:['Total contribution',Math.min(v.lim,d+er)],rows:[['Employee deferral',d],['Employer contribution (20%)',er]]}});

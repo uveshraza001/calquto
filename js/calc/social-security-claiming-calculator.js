@@ -1,0 +1,5 @@
+window.CALC={inputs:[{id:'p',label:'Monthly benefit at full retirement age (67)',value:2400,prefix:'$'},{id:'L',label:'Age you expect to live to',value:85,step:1}],
+compute:function(v){var A=[[62,.7],[67,1],[70,1.24]],T=A.map(function(a){return Math.max(0,v.L-a[0])*12*a[1]*v.p}),b=0;T.forEach(function(t,i){if(t>T[b])b=i});
+function be(a,c){return (c[1]*c[0]-a[1]*a[0])/(c[1]-a[1])}
+return{big:['Highest total if you live to '+v.L,T[b],'usd'],rows:[['Best claiming age',A[b][0],'str'],['Monthly benefit at 62',.7*v.p],['Monthly benefit at 67',v.p],['Monthly benefit at 70',1.24*v.p],['Total from claiming at 62',T[0]],['Total from claiming at 67',T[1]],['Total from claiming at 70',T[2]],['Break-even, 62 vs 67',be(A[0],A[1]).toFixed(1)+' years old','str'],['Break-even, 67 vs 70',be(A[1],A[2]).toFixed(1)+' years old','str']]}}};
+withChart(function(v){var A=[[62,.7],[67,1],[70,1.24]],e=Math.max(90,Math.round(v.L)),x=[],S=A.map(function(a){return{name:'Claim at '+a[0],data:[]}});for(var g=62;g<=e;g++){x.push(g);A.forEach(function(a,k){S[k].data.push(Math.max(0,g-a[0])*12*a[1]*v.p)})}return{title:'Total benefits collected by age',x:x,series:S}});

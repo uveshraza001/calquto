@@ -1,0 +1,1 @@
+C([n('r','Current monthly rent',1800,'$'),n('i','Yearly increase',4,'%',.1),n('y','Years',5)],function(v){var t=0,c=v.r;for(var k=0;k<v.y;k++){t+=c*12;c*=1+v.i/100}return{big:['Monthly rent after '+v.y+' years',c],rows:[['Total rent paid over the period',t],['Extra versus no increases',t-v.r*12*v.y]]}});

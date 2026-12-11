@@ -1,0 +1,3 @@
+window.CALC={inputs:[{id:'hp',label:'Home price you want',value:400000,prefix:'$'},{id:'dp',label:'Down payment',value:10,suffix:'%',step:.5},{id:'cl',label:'Closing costs',value:3,suffix:'%',step:.25},{id:'sv',label:'Saved so far',value:15000,prefix:'$'},{id:'mo',label:'Amount you save each month',value:1000,prefix:'$'},{id:'rt',label:'Yearly return on savings',value:4.2,suffix:'%',step:.1}],
+compute:function(v){var g=v.hp*(v.dp+v.cl)/100,r=v.rt/1200,b=v.sv,m=0;while(b<g&&m<720&&(v.mo>0||(b>0&&r>0))){b=b*(1+r)+v.mo;m++}
+return{big:['Time to reach your goal',b>=g?m:Infinity,'dur'],rows:[['Savings goal',g],['Down payment',v.hp*v.dp/100],['Closing costs',v.hp*v.cl/100],['Still to save today',Math.max(0,g-v.sv)]]}}};

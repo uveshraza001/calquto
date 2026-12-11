@@ -1,0 +1,1 @@
+C([n('s','Yearly salary before tax',72000,'$')],function(v){return{big:['Monthly pay before tax',v.s/12],rows:[['Weekly (52 pay periods)',v.s/52,'usd2'],['Every two weeks (26)',v.s/26,'usd2'],['Twice a month (24)',v.s/24,'usd2'],['Daily (260 workdays)',v.s/260,'usd2']]}});

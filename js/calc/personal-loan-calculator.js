@@ -1,0 +1,4 @@
+function apr(P,pm,n){var lo=0,hi=.2;for(var i=0;i<60;i++){var m=(lo+hi)/2;if(CQU.pmt(P,m,n)>pm)hi=m;else lo=m}return (lo+hi)/2*1200}
+window.CALC={inputs:[{id:'a',label:'Loan amount',value:15000,prefix:'$'},{id:'r',label:'Interest rate (yearly)',value:11.5,suffix:'%',step:.05},{id:'y',label:'Term (years)',value:5,step:.5,min:.5},{id:'f',label:'Origination fee',value:3,suffix:'%',step:.1}],
+compute:function(v){var n=Math.round(v.y*12),pm=CQU.pmt(v.a,v.r/1200,n),fee=v.a*v.f/100,pr=v.a-fee,tot=pm*n;
+return{big:['Monthly payment',pm,'usd2'],rows:[['Total interest',tot-v.a],['Origination fee',fee],['Cash you receive',pr],['Total you repay',tot],['APR including the fee',apr(pr,pm,n),'pct']]}}};

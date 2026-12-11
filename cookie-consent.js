@@ -144,7 +144,7 @@
     banner.setAttribute('aria-label', 'Cookie consent');
     banner.innerHTML = `
       <div class="cookie-text">
-        <strong>🍪 We use cookies</strong>
+        <strong>We use cookies</strong>
         Calquto uses cookies to improve your experience and show relevant ads.
         By clicking "Accept", you agree to our use of cookies as described in our
         <a href="/privacy-policy.html">Privacy Policy</a>.

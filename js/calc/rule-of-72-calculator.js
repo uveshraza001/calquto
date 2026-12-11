@@ -1,0 +1,1 @@
+C([n('r','Yearly return',7,'%',.1)],function(v){return{big:['Years to double (rule of 72)',v.r>0?72/v.r:Infinity,'yrs'],rows:[['Exact figure',v.r>0?Math.log(2)/Math.log(1+v.r/100):Infinity,'yrs']]}});

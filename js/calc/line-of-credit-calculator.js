@@ -1,0 +1,1 @@
+C([n('b','Amount drawn',20000,'$'),n('r','Variable rate',10.5,'%',.01),n('y','Repayment years',5)],function(v){var a=v.b*v.r/1200,p=pm(v.b,v.r,v.y);return{big:['Interest-only payment',a,'usd2'],rows:[['Fully repaying payment',p,'usd2'],['Total interest if repaid over '+v.y+' years',p*v.y*12-v.b]]}});

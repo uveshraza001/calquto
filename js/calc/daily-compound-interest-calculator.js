@@ -1,0 +1,1 @@
+C([n('p','Principal',10000,'$'),n('r','Yearly rate',5,'%',.01),n('d','Days',365)],function(v){var b=v.p*Math.pow(1+v.r/36500,v.d);return{big:['Balance after '+v.d+' days',b,'usd2'],rows:[['Interest earned',b-v.p,'usd2']]}});

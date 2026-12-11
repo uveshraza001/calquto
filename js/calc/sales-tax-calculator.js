@@ -1,0 +1,2 @@
+window.CALC={inputs:[{id:'p',label:'Price of one item',value:100,prefix:'$',step:.01},{id:'q',label:'Quantity',value:1,step:1,min:1},{id:'r',label:'Sales tax rate',value:8.25,suffix:'%',step:.01}],
+compute:function(v){var s=v.p*v.q,t=s*v.r/100;return{big:['Total with tax',s+t,'usd2'],rows:[['Subtotal',s,'usd2'],['Sales tax',t,'usd2']]}}};

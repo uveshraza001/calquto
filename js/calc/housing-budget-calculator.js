@@ -1,0 +1,1 @@
+C([n('inc','Gross monthly income',7500,'$'),n('d','Other monthly debts',500,'$')],function(v){var f=v.inc*.28,b=v.inc*.36-v.d;return{big:['Housing budget per month',Math.max(0,Math.min(f,b))],rows:[['28% of income (housing limit)',f],['36% of income minus other debts',b]]}});

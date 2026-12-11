@@ -1,0 +1,2 @@
+C([n('s','Starting amount',5000,'$'),n('m','Monthly addition',250,'$'),n('r','Yearly rate',6,'%',.1),n('y','Years',15)],function(v){var f=fvm(v.s,v.m,v.r,v.y),d=v.s+v.m*Math.round(v.y*12);return{big:['Future value',f],rows:[['Total you put in',d],['Growth',f-d]]}});
+withChart(function(v){var n=Math.round(v.y);return{title:'Growth over time (years)',x:xs(n),series:[{name:'Future value',data:series(n,function(i){return fvm(v.s,v.m,v.r,i)})},{name:'Total you put in',data:series(n,function(i){return v.s+v.m*12*i})}]}});

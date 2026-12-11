@@ -1,0 +1,1 @@
+C([n('L','Loan amount',10000,'$'),n('f','Fees paid upfront',300,'$'),n('r','Interest rate',8,'%',.01),n('y','Term (years)',3,'',.5)],function(v){var k=Math.round(v.y*12),p=CQU.pmt(v.L,v.r/1200,k);return{big:['APR including fees',aprOf(v.L-v.f,p,k),'pct2'],rows:[['Monthly payment',p,'usd2'],['Total cost of the loan',p*k-v.L+v.f]]}});

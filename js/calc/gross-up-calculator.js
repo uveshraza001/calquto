@@ -1,0 +1,1 @@
+C([n('net','Amount to receive after tax',5000,'$'),n('st','State income tax rate',0,'%',.1)],function(v){var r=.22+.0765+v.st/100,g=v.net/(1-r);return{big:['Gross amount to pay',g],rows:[['Tax withheld',g-v.net],['Total withholding rate',r*100,'pct']]}});

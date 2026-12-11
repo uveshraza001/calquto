@@ -1,0 +1,1 @@
+C([n('sh','Shares',100),n('b','Buy price',50,'$',.01),n('s','Sell price',72,'$',.01),n('f','Fees',10,'$'),n('t','Tax rate on the gain',15,'%',.5)],function(v){var g=v.sh*(v.s-v.b)-v.f,t=Math.max(0,g)*v.t/100;return{big:['Profit after tax',g-t],rows:[['Gain before tax',g],['Tax',t],['Return on cost',v.b*v.sh?g/(v.b*v.sh)*100:0,'pct']]}});

@@ -1,0 +1,1 @@
+C([n('s','Starting investment',20000,'$'),n('y','Dividend yield',3.5,'%',.1),n('g','Share price growth',5,'%',.1),n('a','Yearly addition',2000,'$'),n('yr','Years',20)],function(v){var b=v.s;for(var i=0;i<v.yr;i++)b=b*(1+(v.g+v.y)/100)+v.a;return{big:['Value at the end',b],rows:[['Total you put in',v.s+v.a*v.yr],['Dividend income in the final year',b*v.y/100]]}});

@@ -1,0 +1,1 @@
+C([n('b','Total card balances',4500,'$'),n('l','Total credit limits',15000,'$')],function(v){if(v.l<=0)return{msg:'Enter your total credit limit.'};return{big:['Credit utilization',v.b/v.l*100,'pct'],rows:[['Pay down to reach 30%',Math.max(0,v.b-v.l*.3)],['Pay down to reach 10%',Math.max(0,v.b-v.l*.1)]]}});

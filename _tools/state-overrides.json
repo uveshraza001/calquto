@@ -1,0 +1,50 @@
+{
+ "AL": {
+  "note": "Alabama lets you deduct federal income tax paid, which is not modeled here, so this estimate runs slightly high."
+ },
+ "AR": {
+  "ar": 1
+ },
+ "CA": {
+  "note": "California also charges a 1.3% state disability insurance payroll tax on wages, which is not included."
+ },
+ "CT": {
+  "note": "Connecticut phases out its exemption and adds recapture amounts at higher incomes, which are not modeled, so results for higher earners run low."
+ },
+ "IN": {
+  "note": "Indiana counties add a local income tax, not included here."
+ },
+ "KY": {
+  "note": "Many Kentucky cities and counties add a local tax, not included here."
+ },
+ "MD": {
+  "note": "Maryland counties add a local income tax of roughly 2% to 3.3%, not included here, so results run high."
+ },
+ "MA": {
+  "note": "Massachusetts also withholds a paid family and medical leave premium from wages, not included."
+ },
+ "NY": {
+  "note": "New York City and Yonkers add a local income tax, and high earners face a recapture rule. Neither is included here."
+ },
+ "OH": {
+  "note": "Ohio cities and school districts add local income taxes, not included here.",
+  "oh": 1
+ },
+ "OR": {
+  "note": "Oregon allows a limited deduction for federal tax paid, which is not modeled, so this estimate runs high."
+ },
+ "PA": {
+  "note": "Pennsylvania does not let you deduct 401(k) contributions from state taxable wages, and many localities add an earned income tax. The 401(k) deduction is not applied here, and local tax is not included.",
+  "no401k": 1
+ },
+ "SC": {
+  "note": "South Carolina’s top rate was scheduled to return to 6.2% from July 2026. Check the state revenue department for the current rate."
+ },
+ "UT": {
+  "ut": 1
+ },
+ "WA": {
+  "note": "Washington has no tax on wages. It taxes capital gains only, and it withholds a 0.58% WA Cares premium from wages, not included here.",
+  "ignore_brackets": true
+ }
+}

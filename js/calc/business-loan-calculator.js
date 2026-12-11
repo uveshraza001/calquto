@@ -1,0 +1,1 @@
+C([n('a','Loan amount',50000,'$'),n('r','Interest rate',9,'%',.01),n('y','Term (years)',5),n('f','Origination fee',2,'%',.1)],function(v){var p=pm(v.a,v.r,v.y),fee=v.a*v.f/100;return{big:['Monthly payment',p,'usd2'],rows:[['Total interest',p*v.y*12-v.a],['Origination fee',fee],['Total cost of borrowing',p*v.y*12-v.a+fee]]}});
